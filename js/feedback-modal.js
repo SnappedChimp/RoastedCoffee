@@ -30,8 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let submitWasEnabled = false;
 
     const focusableElements = () => [...dialog.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    )].filter((element) => !element.closest("[hidden]"));
+        'a[href], summary, button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter((element) => !element.closest("[hidden]") && element.getClientRects().length > 0);
 
     const setStatus = (message = "", tone = "default") => {
         if (!status) return;
@@ -201,6 +201,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-open-feedback]").forEach((button) => {
         button.addEventListener("click", () => openFeedbackDialog(button));
+    });
+
+    dialog.querySelector('a[href="#feedback-privacy"]')?.addEventListener('click', () => {
+        dialog.querySelector('#feedback-privacy').open = true;
     });
 
     dialog.querySelector("[data-close-feedback]")?.addEventListener("click", closeFeedbackDialog);
