@@ -234,6 +234,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !event.isComposing) {
+            event.preventDefault();
+            event.stopPropagation();
+            closeFeedbackDialog();
+            return;
+        }
         if (event.key !== "Tab") return;
 
         const focusable = focusableElements();
