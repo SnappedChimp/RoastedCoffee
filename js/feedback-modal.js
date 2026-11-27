@@ -35,7 +35,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const setStatus = (message = "", tone = "default") => {
         if (!status) return;
+        // Keep the agreement error exclusively beside its checkbox.
+        if (agreementField?.dataset.touched === "true" && !agreementField.checked) {
+            message = "";
+        }
         status.textContent = message;
+        status.hidden = !message;
         status.className = tone === "error"
             ? "min-h-5 text-sm font-medium text-red-700"
             : tone === "success"
@@ -323,18 +328,27 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    fields.forEach((field) => {
+    agreementField?.addEventListener("change", () => {
+        agreementField.dataset.touched = "true";
+        validateField(agreementField, true);
+        setStatus();
+        updateSubmitButtonState({ announce: false });
+    });
+
+    fields.filter((field) => field !== agreementField).forEach((field) => {
         field.addEventListener("blur", () => {
             field.dataset.touched = "true";
             const result = validateField(field);
-            if (!result.valid) setStatus(result.message, "error");
+            // Field errors belong only in their associated inline message.
+            setStatus();
             updateSubmitButtonState({ announce: result.valid });
         });
         field.addEventListener("change", () => {
             field.dataset.touched = "true";
             if (field === phoneDigitsField) syncFullPhoneValue();
             const result = validateField(field);
-            if (!result.valid) setStatus(result.message, "error");
+            // Field errors belong only in their associated inline message.
+            setStatus();
             updateSubmitButtonState({ announce: result.valid });
         });
     });
