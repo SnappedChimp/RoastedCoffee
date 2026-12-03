@@ -1,28 +1,32 @@
-// Stage 02: UI state only. Recipe data and derived calculations are intentionally absent.
+import { bindCompletion } from './ui/completion.js';
+import { deriveResults } from './engines/validation.js';
+import { createStore } from './state.js';
+import { initializeCatalogControls } from './controls.js';
+import { bindConfigurationEvents } from './ui/events.js';
+import { renderConfiguration } from './ui/render.js';
+
+// Drink configuration lives in the Store; accordion and navigation state remain local.
 const root = document.querySelector('.coffee-constructor');
 
 if (root) {
+    const store = createStore();
+    initializeCatalogControls(root, store.getState());
     const triggers = [...root.querySelectorAll('[data-accordion]')];
     const uiState = {
-        mode: 'classic',
         expanded: new Set(['recipe']),
     };
 
-    function renderUI() {
-        const specialty = uiState.mode === 'specialty';
-        root.querySelectorAll('[data-specialty]').forEach((element) => {
-            element.hidden = !specialty;
-        });
-        root.querySelectorAll('[data-classic]').forEach((element) => {
-            element.hidden = specialty;
-        });
-        root.querySelectorAll('[name="constructor-mode"]').forEach((input) => {
-            input.checked = input.value === uiState.mode;
-        });
-        const description = root.querySelector('#mode-description');
-        description.textContent = specialty
-            ? 'Specialty — зерна, обсмажування та власні бленди.'
-            : 'Classic — знайомі напої та інгредієнти.';
+    let previousMode = store.getState().mode;
+    let previousBlendType = store.getState().specialty.blendType;
+    function renderUI(state = store.getState()) {
+        // Reveal the relevant controls when the user chooses Specialty or Custom.
+        // Other accordions retain their independent open/closed state.
+        if (state.mode === 'specialty' && previousMode !== state.mode) uiState.expanded.add('beans');
+        if (state.mode === 'specialty' && state.specialty.blendType === 'custom-blend' &&
+            (previousMode !== state.mode || previousBlendType !== state.specialty.blendType)) uiState.expanded.add('blend');
+        previousMode = state.mode;
+        previousBlendType = state.specialty.blendType;
+        renderConfiguration(root, state, deriveResults(state));
         triggers.forEach((trigger) => {
             const expanded = uiState.expanded.has(trigger.dataset.accordion);
             trigger.setAttribute('aria-expanded', String(expanded));
@@ -31,13 +35,8 @@ if (root) {
         });
     }
 
-    root.querySelectorAll('[name="constructor-mode"]').forEach((input) => {
-        input.addEventListener('change', () => {
-            if (!input.checked || !['classic', 'specialty'].includes(input.value)) return;
-            uiState.mode = input.value;
-            renderUI();
-        });
-    });
+    bindConfigurationEvents(root, store, renderUI);
+    bindCompletion(root, store, renderUI);
     triggers.forEach((trigger) => {
         trigger.addEventListener('click', () => {
             const key = trigger.dataset.accordion;
@@ -46,6 +45,7 @@ if (root) {
             renderUI();
         });
     });
+    store.subscribe(renderUI);
     renderUI();
 }
 
@@ -74,7 +74,7 @@ if (root) {
         link.addEventListener('click', () => setMenuOpen(false, false));
     });
     document.addEventListener('keydown', (event) => {
-        if (!menuOpen || desktopNavigation.matches) return;
+        if (!menuOpen || desktopNavigation.matches || (root.querySelector('#completion-dialog').open || root.querySelector('#confirmation-dialog').open)) return;
         if (event.key === 'Escape') {
             event.preventDefault();
             setMenuOpen(false);
@@ -117,7 +117,7 @@ if (root) {
             target.style.setProperty('--constructor-keyboard-offset', `${keyboardOffset}px`);
         }
         const focused = document.activeElement;
-        if (phoneLayout.matches && root.contains(focused) && focused.matches('input, select, textarea, button, a[href]') && !root.querySelector('.constructor-navbar').contains(focused) && !action.contains(focused)) {
+        if (!(root.querySelector('#completion-dialog').open || root.querySelector('#confirmation-dialog').open) && phoneLayout.matches && root.contains(focused) && focused.matches('input, select, textarea, button, a[href]') && !root.querySelector('.constructor-navbar').contains(focused) && !action.contains(focused)) {
             const bounds = focused.getBoundingClientRect();
             const bottom = action.getBoundingClientRect().top - 12;
             const top = root.querySelector('.constructor-navbar').getBoundingClientRect().bottom + 12;
