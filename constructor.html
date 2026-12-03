@@ -1,66 +1,167 @@
 <!doctype html>
 <html lang="uk">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Конструктор — Смажена кава</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/site-header.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Coffee Constructor — простір для персоналізації кави. Демонстрація інтерфейсу Classic та Specialty.">
+<meta name="theme-color" content="#F5F0EB">
+<title>Конструктор кави — Смажена кава</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/constructor.css">
+<script defer src="js/constructor/bootstrap.js"></script>
 </head>
-<body>
-    <main class="page-artwork hidden lg:block" data-page="constructor">
-        <img src="figma/constructor.svg" alt="Конструктор кавового міксу «Смажена кава»">
-        <span class="artwork-button-hover" style="left:86.944%;top:1.176%;width:10.833%;height:1.321%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:14.907%;top:37.779%;width:9.861%;height:1.176%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:45.069%;top:37.659%;width:9.861%;height:1.176%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:75.231%;top:37.779%;width:9.861%;height:1.176%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:71.076%;top:72.497%;width:21.736%;height:1.176%" aria-hidden="true"></span>
-    </main>
-    <main class="mobile-page lg:hidden">
-        <!-- Header -->
-        <site-header mobile-only></site-header>
-        <div class="mobile-content">
-            <section class="pb-9 pt-14">
-                <p class="mobile-eyebrow mb-4">Конструктор кави</p>
-                <h1 class="mobile-title">Створіть власний кавовий мікс</h1>
-                <p class="mobile-lead mt-5">Поєднайте улюблені смаки та знайдіть свій особливий баланс.</p>
-            </section>
-            <section class="space-y-4">
-                <h2 class="mobile-section-title">Оберіть зерно</h2>
-                <article class="mobile-card">
-                    <div class="mb-4 h-32 rounded-2xl bg-[linear-gradient(145deg,#B69370,#F5F0EB_55%,#324A2E)]"></div>
-                    <p class="mobile-eyebrow">Бразилія</p><h3 class="mt-2 font-serif text-2xl">Тихий ранок</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-coffee-ink/65">М'який шоколадний профіль із горіховою солодкістю.</p>
-                </article>
-                <article class="mobile-card">
-                    <div class="mb-4 h-32 rounded-2xl bg-[linear-gradient(145deg,#B69370,#FFFCF8_55%,#6B625A)]"></div>
-                    <p class="mobile-eyebrow">Ефіопія</p><h3 class="mt-2 font-serif text-2xl">Квіткова</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-coffee-ink/65">Ягідна свіжість і легкі квіткові ноти.</p>
-                </article>
-                <article class="mobile-card">
-                    <div class="mb-4 h-32 rounded-2xl bg-[linear-gradient(145deg,#4A3627,#B69370_55%,#2A2622)]"></div>
-                    <p class="mobile-eyebrow">Колумбія</p><h3 class="mt-2 font-serif text-2xl">Медова</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-coffee-ink/65">Збалансована чашка з м'якими медовими нотами.</p>
-                </article>
-            </section>
-            <section class="mobile-card mt-8">
-                <p class="mobile-eyebrow">Ваш мікс</p>
-                <h2 class="mt-2 font-serif text-2xl">Збалансуйте смак</h2>
-                <div class="mt-5 grid gap-3">
-                    <div class="rounded-xl border border-coffee-tan/30 px-4 py-3 text-sm text-coffee-ink/60">Спосіб заварювання</div>
-                    <div class="rounded-xl border border-coffee-tan/30 px-4 py-3 text-sm text-coffee-ink/60">Профіль обсмажування</div>
-                </div>
-                <div class="mobile-cta mt-5 w-full" aria-disabled="true">Мікс буде доступний пізніше</div>
-            </section>
-            <footer class="mobile-footer">
-                <p class="font-serif text-2xl">Смажена кава</p>
-                <nav class="mt-6 grid grid-cols-2 gap-3 text-sm" aria-label="Навігація сайтом">
-                    <a href="index.html">Головна</a><a href="katalog.html">Каталог</a>
-                    <a href="about-us.html">Про нас</a><a href="services.html">Послуги</a>
-                    <a href="blog.html">Блог</a><a href="contacts.html">Контакти</a>
+<body class="coffee-constructor">
+<a class="constructor-skip" href="#constructor-main">Перейти до конструктора</a>
+    <header class="constructor-navbar sticky top-0 z-50 mx-auto w-full max-w-[1440px] px-0 pt-0 sm:top-4 sm:px-4">
+        <div class="mx-auto max-w-[1360px] rounded-b-[30px] bg-white shadow-sm sm:rounded-full">
+            <div class="flex min-h-20 items-center justify-between gap-3 px-5 py-3 sm:min-h-[88px] sm:px-8 lg:px-10">
+                <a class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full text-[#25241F] transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:gap-3" href="index.html#home" aria-label="Смажена кава — головна">
+                    <img class="h-10 w-10 object-contain sm:h-12 sm:w-12" src="assets/images/roasted_coffee_vector_logo.svg" alt="">
+                    <span class="text-base font-bold sm:text-xl">Смажена кава</span>
+                </a>
+                <nav class="hidden items-center gap-4 text-[15px] font-medium text-[#25241F] xl:flex xl:gap-6" aria-label="Головна навігація">
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#home">Головна</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#catalog">Каталог</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#about">Про нас</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#contacts">Контакти</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#blog">Блог</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#services">Послуги</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="constructor.html" aria-current="page">Конструктор</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#atmosphere">Атмосфера</a>
                 </nav>
-            </footer>
+
+<a class="constructor-nav-home hidden min-h-12 shrink-0 items-center justify-center rounded-full bg-[#324A2E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#3F5C3A] active:bg-[#253923] xl:inline-flex" href="index.html">На головну</a>
+                <button id="constructor-menu-trigger" class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#324A2E] text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner xl:hidden" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="constructor-mobile-menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+            <nav id="constructor-mobile-menu" hidden class="hidden border-t border-[#F5F0EB] px-5 pb-5 pt-4 sm:px-8 xl:hidden" aria-label="Мобільна навігація" aria-hidden="true">
+                <div class="mb-4 flex min-h-12 items-center justify-between">
+                    <a class="inline-flex min-h-12 items-center gap-2 font-semibold transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="index.html#home">
+                        <img class="h-9 w-9 object-contain" src="assets/images/roasted_coffee_vector_logo.svg" alt="" loading="lazy">
+                        <span>Смажена кава</span>
+                    </a>
+                    <button id="constructor-menu-close" class="inline-flex h-12 w-12 items-center justify-center rounded-full text-[#25241F] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" type="button" aria-label="Закрити меню">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+                <div class="grid gap-1">
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#home">Головна</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#catalog">Каталог</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#about">Про нас</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#contacts">Контакти</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#blog">Блог</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#services">Послуги</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="constructor.html" aria-current="page">Конструктор</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="index.html#atmosphere">Атмосфера</a>
+                </div>
+                <a class="constructor-nav-home mt-4 flex min-h-12 items-center justify-center rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white" href="index.html">Повернутися на головну</a>
+
+            </nav>
         </div>
-    </main>
+    </header>
+<main id="constructor-main" class="constructor-main" tabindex="-1">
+<div class="constructor-workspace-header">
+<div class="constructor-intro"><p class="constructor-eyebrow">Ваша щоденна творчість</p><h1>Кава з вашим характером.</h1><p class="constructor-lead">Улюблений напій, ваші інгредієнти та власні поєднання зерен.</p></div>
+<div class="constructor-toolbar"><fieldset class="constructor-modes"><legend>Режим конструктора</legend><div><label><input type="radio" name="constructor-mode" value="classic" checked><span>Classic</span></label><label><input type="radio" name="constructor-mode" value="specialty"><span>Specialty</span></label></div></fieldset><p id="mode-description">Classic — знайомі напої та інгредієнти.</p></div>
+</div>
+<p class="constructor-notice" id="demo-notice"><strong>Налаштуйте свій рецепт.</strong> Редагування інгредієнтів працює. Вартість і місткість розраховуються за демонстраційною моделлю. У Specialty доступні вибір зерна, власний бленд і орієнтовний профіль зерен.</p>
+<p id="constructor-startup" class="constructor-notice" role="status">Завантаження конструктора… Якщо повідомлення не зникає, перевірте JavaScript та відкрийте сторінку через HTTP-сервер.</p>
+<noscript><p class="constructor-notice">Увімкніть JavaScript для перемикання режимів і відкриття розділів.</p></noscript>
+<div class="constructor-workbench">
+<section class="constructor-panel constructor-config" aria-labelledby="config-heading" aria-describedby="demo-notice"><div class="constructor-panel-heading"><p class="constructor-eyebrow">01 / Налаштування</p><h2 id="config-heading">Зберіть свій напій</h2></div>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-recipe" aria-expanded="true" aria-controls="panel-recipe" data-accordion="recipe"><span>Готовий рецепт<small>Почніть зі знайомого</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-recipe" ><fieldset data-classic-controls disabled><legend>Рецепт напою</legend><label for="recipe-choice">Оберіть рецепт</label><select id="recipe-choice"><option>Капучино</option></select><button class="constructor-button constructor-secondary" type="button" id="create-scratch" disabled>Створити з нуля</button></fieldset></div></section>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-base" aria-expanded="false" aria-controls="panel-base" data-accordion="base"><span>Кавова основа<small id="summary-base">Еспресо та порції</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-base" hidden><fieldset data-classic-controls disabled><legend>Основа напою</legend><label for="base-choice">Основа</label><select id="base-choice" disabled><option>Еспресо</option></select><span id="shots-label">Кількість порцій</span><div class="constructor-stepper" role="group" aria-labelledby="shots-label"><button id="shots-minus" type="button" aria-label="Зменшити кількість порцій еспресо" disabled>−</button><span id="shot-count" aria-live="polite" aria-atomic="true">1</span><button id="shots-plus" type="button" aria-label="Збільшити кількість порцій еспресо" disabled>+</button></div></fieldset></div></section>
+<section class="constructor-accordion" data-specialty hidden>
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-beans" aria-expanded="false" aria-controls="panel-beans" data-accordion="beans"><span>Вибір зерна<small>Походження та обсмажування</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-beans" hidden><p id="blend-feedback" role="status" class="constructor-hint"></p><fieldset data-specialty-controls><legend>Формат кавової основи</legend><label><input type="radio" name="bean-kind" checked> Одне походження</label><label><input type="radio" name="bean-kind"> Бленд кав’ярні</label><label><input type="radio" name="bean-kind"> Власний бленд</label></fieldset><div data-bean-container="single-origin"><p class="constructor-label">Одне походження</p><label for="single-bean">Зерно · демонстраційний каталог</label><select id="single-bean"><option>Каталог завантажується</option></select><label for="bean-roast">Обсмажування</label><select id="bean-roast"><option>Середнє · приклад</option></select><p id="single-information" class="constructor-hint"></p></div><div data-bean-container="signature-blend"><p class="constructor-label">Бленд кав’ярні</p><p id="signature-name" class="constructor-label"></p><p id="signature-composition" class="constructor-hint"></p><select id="signature-blend" aria-label="Готовий бленд" hidden disabled><option>Каталог завантажується</option></select></div></div></section>
+<section class="constructor-accordion" data-specialty hidden>
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-blend" aria-expanded="false" aria-controls="panel-blend" data-accordion="blend"><span>Власний бленд<small>Поєднання компонентів</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-blend" hidden><div id="custom-blend-prompt"><p class="constructor-hint">Для вибору двох зерен увімкніть власний бленд.</p><button type="button" id="activate-custom-blend" class="constructor-button constructor-secondary">Налаштувати власний бленд</button></div><div data-bean-container="custom-blend"><fieldset data-specialty-controls><legend>Власний бленд</legend><label for="blend-component">Компонент бленду</label><select id="blend-component"><option>Бразилія · приклад</option></select><label for="blend-roast">Обсмажування компонента</label><select id="blend-roast"><option>Середнє · приклад</option></select><p id="component-information-0" class="constructor-hint"></p><label for="blend-share">Частка першого компонента <span id="blend-share-value"></span></label><input id="blend-share" type="range" min="0" max="100" step="5" value="100"><label for="blend-component-2">Друге зерно</label><select id="blend-component-2"></select><label for="blend-roast-2">Обсмажування другого компонента</label><select id="blend-roast-2"></select><p id="component-information-1" class="constructor-hint"></p><p id="blend-proportion-label" class="constructor-label"></p><div id="blend-proportion" class="constructor-proportion" role="img" aria-labelledby="blend-proportion-label"><span id="blend-segment-first"></span><span id="blend-segment-second"></span></div></fieldset><p class="constructor-hint">Два різні варіанти зерна й обсмажування. Частка другого доповнює перший до 100%. Налаштування зберігаються при перемиканні форматів у межах цієї сторінки.</p></div></div></section>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-milk" aria-expanded="false" aria-controls="panel-milk" data-accordion="milk"><span>Молоко<small id="summary-milk">Тип та кількість</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-milk" hidden><fieldset data-classic-controls disabled><legend>Молочна складова</legend><label for="milk-kind">Тип молока</label><select id="milk-kind"><option>Коров’яче · приклад</option><option>Вівсяне · приклад</option></select><label for="milk-volume">Кількість молока <span id="milk-volume-value">125 мл</span></label><input id="milk-volume" type="range" min="0" max="300" step="5" value="125" aria-describedby="milk-help"></fieldset><p id="milk-help" class="constructor-hint">Щоб додати молоко, збільште об’єм слайдером. Спочатку буде вибрано коров’яче; потім можна змінити тип.</p></div></section>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-water" aria-expanded="false" aria-controls="panel-water" data-accordion="water"><span>Вода<small id="summary-water">Об’єм води</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-water" hidden><fieldset data-classic-controls disabled><legend>Вода в напої</legend><label for="water-volume">Кількість води <span id="water-volume-value">0 мл</span></label><input id="water-volume" type="range" min="0" max="300" step="10" value="0"></fieldset></div></section>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-extras" aria-expanded="false" aria-controls="panel-extras" data-accordion="extras"><span>Сиропи та добавки<small id="summary-extras">Маленькі акценти</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-extras" hidden><fieldset data-classic-controls disabled><legend>Додаткові інгредієнти</legend><div data-syrup-options></div><p id="syrup-total" class="constructor-hint"></p><div data-extra-options></div></fieldset></div></section>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-temperature" aria-expanded="false" aria-controls="panel-temperature" data-accordion="temperature"><span>Температура<small id="summary-temperature">Тепло вашої чашки</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-temperature" hidden><fieldset data-classic-controls disabled><legend>Температура напою</legend><label for="drink-temperature">Подача</label><select id="drink-temperature"><option>Гарячий · демонстраційний режим</option></select></fieldset></div></section>
+<section class="constructor-accordion" >
+<h3><button type="button" class="constructor-accordion-trigger" id="trigger-cup" aria-expanded="false" aria-controls="panel-cup" data-accordion="cup"><span>Розмір чашки<small id="summary-cup">Автоматично або вручну</small></span><span class="constructor-chevron" aria-hidden="true">+</span></button></h3>
+<div class="constructor-accordion-content" id="panel-cup" hidden><fieldset data-classic-controls disabled><legend>Місткість чашки</legend><label><input type="radio" name="cup-mode" checked> Автоматичний вибір</label><label><input type="radio" name="cup-mode"> Ручний вибір</label><label for="cup-size">Ручний розмір чашки</label><select id="cup-size"><option>Автоматично · ще не визначено</option></select></fieldset><p class="constructor-hint">Автоматично обираємо найменшу чашку з урахуванням резерву. Ручний вибір не змінює інгредієнтів.</p></div></section>
+</section>
+<section class="constructor-panel constructor-preview" aria-labelledby="preview-heading"><div class="constructor-panel-heading"><p class="constructor-eyebrow">02 / Візуалізація</p><h2 id="preview-heading">У вашій чашці</h2><span class="constructor-badge">Умовна ілюстрація</span></div>
+<figure class="constructor-drink"><svg viewBox="0 0 300 280" role="img" aria-labelledby="drink-title drink-description"><title id="drink-title">Схема складу напою</title><desc id="drink-description">Схематичні шари; текстовий склад наведено нижче.</desc><defs><clipPath id="cup-interior"><path d="M73 56h144l-12 146q-2 22-24 22h-72q-22 0-24-22Z"/></clipPath></defs><ellipse cx="147" cy="246" rx="103" ry="10" fill="#E8E2DB"/><path d="M215 81h16c53 0 47 85-22 85" fill="none" stroke="#B69370" stroke-width="9"/><g clip-path="url(#cup-interior)"><path fill="#FFFCF8" d="M70 50h150v180H70z"/><rect id="layer-espresso" x="70" y="224" width="150" height="0" fill="#6E4B35"/><rect id="layer-milk" x="70" y="224" width="150" height="0" fill="#D6B797"/><rect id="layer-water" x="70" y="224" width="150" height="0" fill="#B7C8CC"/><rect id="layer-syrups" x="70" y="224" width="150" height="0" fill="#B69370"/><rect id="layer-ice" x="70" y="224" width="150" height="0" fill="#DFEDF0"/></g><path d="M73 56h144l-12 146q-2 22-24 22h-72q-22 0-24-22Z" fill="none" stroke="#B69370" stroke-width="3"/><path d="M127 33c-9-12 10-14 2-26m29 26c-9-12 10-14 2-26" fill="none" stroke="#B69370" stroke-width="2" stroke-linecap="round"/></svg><figcaption id="preview-caption">Схематична візуалізація об’ємів, без моделювання змішування.</figcaption></figure>
+<div class="constructor-volume"><span>Об’єм напою</span><strong id="volume-value">— мл</strong><small id="volume-note">Демонстраційна модель місткості</small></div>
+<div class="constructor-preview-section"><h3>Умовні шари на ілюстрації</h3><ul class="constructor-legend" id="preview-legend"></ul></div>
+<div class="constructor-preview-section" data-specialty hidden><h3>Склад бленду</h3><p id="blend-composition"></p><p id="blend-mass" class="constructor-hint"></p><p id="bean-information" class="constructor-hint"></p></div>
+<div class="constructor-preview-section" id="sensory-panel" data-specialty hidden><h3>Орієнтовний профіль смаку зерен</h3><p id="sensory-empty" class="constructor-hint" hidden></p><dl class="constructor-flavor" id="sensory-values"><div><dt>Кислотність</dt><dd><span class="constructor-sensory-track" id="sensory-acidity" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Кислотність"><span id="sensory-fill-acidity" class="constructor-sensory-fill"></span></span> <span id="sensory-value-acidity">—</span></dd></div><div><dt>Солодкість</dt><dd><span class="constructor-sensory-track" id="sensory-sweetness" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Солодкість"><span id="sensory-fill-sweetness" class="constructor-sensory-fill"></span></span> <span id="sensory-value-sweetness">—</span></dd></div><div><dt>Гіркота</dt><dd><span class="constructor-sensory-track" id="sensory-bitterness" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Гіркота"><span id="sensory-fill-bitterness" class="constructor-sensory-fill"></span></span> <span id="sensory-value-bitterness">—</span></dd></div><div><dt>Тіло</dt><dd><span class="constructor-sensory-track" id="sensory-body" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Тіло"><span id="sensory-fill-body" class="constructor-sensory-fill"></span></span> <span id="sensory-value-body">—</span></dd></div><div><dt>Інтенсивність аромату</dt><dd><span class="constructor-sensory-track" id="sensory-aroma" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Інтенсивність аромату"><span id="sensory-fill-aroma" class="constructor-sensory-fill"></span></span> <span id="sensory-value-aroma">—</span></dd></div></dl><p class="constructor-hint">Зважений профіль зерен за демонстраційними характеристиками, а не точний прогноз смаку готового напою. Молоко та добавки не враховані.</p></div>
+</section>
+<section class="constructor-panel constructor-summary" aria-labelledby="summary-heading"><div class="constructor-panel-heading"><p class="constructor-eyebrow">03 / Підсумок</p><h2 id="summary-heading">Ваше поєднання</h2></div><div class="constructor-summary-content"><p class="constructor-label" id="recipe-status">Оригінальний рецепт</p><h3 class="constructor-recipe-name" id="recipe-name">Капучино</h3><p class="constructor-hint">Активні інгредієнти вашої конфігурації.</p><ul class="constructor-ingredients" id="active-ingredients"></ul><p id="empty-ingredients" class="constructor-hint" hidden>Інгредієнтів поки немає.</p><p id="temperature-summary" class="constructor-hint"></p><p id="cup-summary" class="constructor-hint"></p><hr class="constructor-cost-divider"><h3 id="cost-heading">Деталізація вартості</h3><dl class="constructor-costs" id="cost-lines"><div><dt>Приготування</dt><dd>—</dd></div><div><dt>Кавова основа</dt><dd>—</dd></div><div><dt>Інгредієнти</dt><dd>—</dd></div><div><dt>Чашка</dt><dd>—</dd></div></dl><div class="constructor-validation" aria-labelledby="validation-heading"><h3 id="validation-heading">Статус перевірки</h3><div data-blocking-errors id="blocking-errors"><p class="constructor-label">Блокувальні помилки</p><ul id="validation-errors"></ul></div><p id="validation-status"></p><p id="coffee-required" class="constructor-hint" role="status" hidden>Додайте кавову основу, щоб надалі завершити конфігурацію. Зараз можна продовжити редагування без еспресо.</p><div data-warnings><p class="constructor-label">Інформація</p><ul id="validation-warnings"></ul></div></div><button class="constructor-button constructor-secondary" type="button" id="reset-configuration" disabled aria-describedby="reset-note">Скинути конфігурацію</button><p id="reset-status" class="constructor-hint" role="status"></p><p id="reset-note" class="constructor-hint">Відновлює поточний рецепт і автоматичну чашку. Режим та specialty-бленд зберігаються.</p></div>
+<div class="constructor-action"><div class="constructor-total"><span>Загальна вартість</span><strong id="total-price">— ₴</strong></div><button class="constructor-button" id="complete-configuration" type="button" disabled aria-describedby="completion-note">Завершити конфігурацію</button><p id="completion-note">Завершення стане доступним після перевірки конфігурації.</p></div>
+</section>
+</div>
+</main>
+<footer class="constructor-footer"><span>Смажена кава · створено для ваших ритуалів</span><a href="index.html#constructor">Повернутися до знайомства з конструктором ↑</a></footer>
+
+
+<dialog id="confirmation-dialog" class="constructor-dialog constructor-confirmation" aria-labelledby="confirmation-heading" aria-describedby="confirmation-description">
+    <header class="constructor-dialog-header">
+        <button type="button" id="confirmation-close" class="constructor-dialog-close" aria-label="Закрити підтвердження">×</button>
+        <svg class="constructor-confirmation-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 12h17v10a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6V12Z M23 14h2a4 4 0 0 1 0 8h-2 M10 8V4 M16 8V3 M22 8V4"/>
+        </svg>
+        <h2 id="confirmation-heading" tabindex="-1">Підтвердити конфігурацію?</h2>
+        <p id="confirmation-description">Переконайтеся, що ви обрали саме той напій, який бажаєте створити</p>
+    </header>
+    <div class="constructor-dialog-body" tabindex="0" role="region" aria-label="Короткий підсумок напою">
+        <dl id="confirmation-details" class="constructor-completion-details"></dl>
+    </div>
+    <footer class="constructor-dialog-footer">
+        <div class="constructor-dialog-actions">
+            <button type="button" class="constructor-button" id="confirmation-accept">Так, підтвердити</button>
+            <button type="button" class="constructor-button constructor-secondary" id="confirmation-edit">Продовжити редагування</button>
+        </div>
+    </footer>
+</dialog>
+
+<dialog id="completion-dialog" class="constructor-dialog" aria-labelledby="completion-heading" aria-describedby="completion-description completion-disclaimer">
+    <header class="constructor-dialog-header">
+    <button type="button" id="completion-close" class="constructor-dialog-close" aria-label="Закрити підсумок">×</button>
+    <h2 id="completion-heading" tabindex="-1">Вашу каву створено!</h2>
+    <p id="completion-description">Ви успішно сформували власну конфігурацію кавового напою</p>
+    </header>
+    <div class="constructor-dialog-body" tabindex="0" role="region" aria-label="Підсумок конфігурації напою">
+    <h3 id="completion-recipe"></h3>
+    <dl id="completion-details" class="constructor-completion-details"></dl>
+    <section id="completion-blend-section" hidden aria-labelledby="completion-blend-heading">
+        <h3 id="completion-blend-heading">Зерна та обсмажування</h3>
+        <ul id="completion-blend"></ul>
+    </section>
+    <section aria-labelledby="completion-ingredients-heading">
+        <h3 id="completion-ingredients-heading">Активні інгредієнти</h3>
+        <ul id="completion-ingredients"></ul>
+    </section>
+    <p id="completion-disclaimer" class="constructor-notice">Демонстраційна конфігурація. Замовлення не було оформлено</p>
+    </div>
+    <footer class="constructor-dialog-footer">
+    <div class="constructor-dialog-actions">
+        <a class="constructor-button" href="index.html">Повернутися на головну</a>
+        <button type="button" class="constructor-button constructor-secondary" id="completion-edit">Продовжити редагування</button>
+    </div>
+    </footer>
+</dialog>
+
 </body>
 </html>
