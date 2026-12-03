@@ -271,24 +271,14 @@
             <div class="mx-auto grid max-w-[1360px] gap-8 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B6660]">Конструктор кави</p>
-                    <h2 class="mt-3 font-['Fraunces',serif] text-3xl font-medium leading-tight sm:text-4xl">Створіть власний кавовий мікс</h2>
-                    <p class="mt-4 text-base leading-7 text-[#6B6660]">Поєднайте улюблені смаки та знайдіть свій особливий баланс.</p>
+                    <h2 class="mt-3 font-['Fraunces',serif] text-3xl font-medium leading-tight sm:text-4xl">Ваша кава. Ваш характер.</h2>
+                    <p class="mt-4 text-base leading-7 text-[#6B6660]">Простір для персоналізації кавових напоїв: від улюбленого капучино до власного бленду зерен.</p>
                 </div>
                 <div class="rounded-2xl bg-white p-6 sm:p-8">
-                    <label class="block text-sm font-semibold" for="mix-bean">Оберіть зерно</label>
-                    <select id="mix-bean" class="mt-2 h-12 w-full rounded-xl border border-[#E8E2DB] bg-white px-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#324A2E]">
-                        <option value="Бразилія «Тихий ранок»">Бразилія «Тихий ранок» · шоколад і горіх</option>
-                        <option value="Ефіопія «Квіткова»">Ефіопія «Квіткова» · ягоди й квіти</option>
-                        <option value="Колумбія «Медова»">Колумбія «Медова» · карамель і мед</option>
-                    </select>
-                    <label class="mt-5 block text-sm font-semibold" for="mix-method">Спосіб заварювання</label>
-                    <select id="mix-method" class="mt-2 h-12 w-full rounded-xl border border-[#E8E2DB] bg-white px-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#324A2E]">
-                        <option>Фільтр</option>
-                        <option>Еспресо</option>
-                        <option>Френч-прес</option>
-                    </select>
-                    <p id="mix-summary" class="mt-5 text-sm leading-6 text-[#6B6660]" aria-live="polite">Ваш мікс: Бразилія «Тихий ранок» для фільтра.</p>
-                    <a class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#324A2E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2" href="#contacts">Порадьте мікс</a>
+                    <h3 class="font-['Fraunces',serif] text-2xl font-semibold">Знайдіть своє поєднання</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#6B6660]">Classic — знайомі напої та інгредієнти. Specialty — вибір зерен, обсмажування й власних блендів.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#6B6660]">Зараз доступний огляд інтерфейсу. Налаштування рецептур і розрахунки з’являться на наступних етапах.</p>
+                    <a class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#324A2E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2" href="constructor.html">Створити свою каву</a>
                 </div>
             </div>
         </section>
@@ -830,15 +820,6 @@
                 }, 1600);
             });
         });
-
-        const mixBean = document.getElementById("mix-bean");
-        const mixMethod = document.getElementById("mix-method");
-        const mixSummary = document.getElementById("mix-summary");
-        function updateMixSummary() {
-            mixSummary.textContent = `Ваш мікс: ${mixBean.value} для способу «${mixMethod.value.toLowerCase()}».`;
-        }
-        mixBean.addEventListener("change", updateMixSummary);
-        mixMethod.addEventListener("change", updateMixSummary);
 
     </script>
 </body>
