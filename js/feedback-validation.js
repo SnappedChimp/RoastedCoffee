@@ -67,18 +67,20 @@
         ? valid()
         : invalid("Потрібно погодитися з політикою конфіденційності.");
 
+    // Normalize after native input: paste, autofill and mobile input use the same path.
+    // Strip a country/trunk prefix only from a complete number, never from nine local digits.
     const normalizePhonePaste = (value) => {
-        const pasted = String(value).trim();
-
-        if (/^\+380\d{9}$/.test(pasted)) return pasted.slice(4);
-        if (/^0\d{9}$/.test(pasted)) return pasted.slice(1);
-        if (/^\d{1,9}$/.test(pasted)) return pasted;
-
-        return "";
+        const digits = String(value).replace(/\D/g, '');
+        if (/^380\d{9}$/.test(digits)) return digits.slice(3);
+        if (/^0\d{9}$/.test(digits)) return digits.slice(1);
+        // Do not truncate excess digits into an apparently valid but different number.
+        return digits;
     };
 
     // Shared input behavior for the contact dialog and checkout.
     const bindContactInput = (field, kind, onChange) => {
+        // Native maxlength would truncate a full international number before input fires.
+        if (kind === 'phone') field.removeAttribute('maxlength');
         const write = (value, caret) => {
             field.value = value;
             // Email inputs do not support selection APIs.
@@ -94,26 +96,15 @@
             } else if (kind === 'phone') {
                 const raw = field.value;
                 const caret = field.selectionStart ?? raw.length;
-                const full = raw.match(/^\+380(\d{0,9})$/);
-                const digits = (full ? full[1] : raw.replace(/\D/g, '')).slice(0, 9);
-                const position = full ? Math.max(0, caret - 4) : raw.slice(0, caret).replace(/\D/g, '').slice(0, 9).length;
-                write(digits, Math.min(position, digits.length));
+                const rawDigits = raw.replace(/\D/g, '');
+                const digits = normalizePhonePaste(raw);
+                const removedPrefixLength = rawDigits.length - digits.length;
+                const position = Math.max(0, raw.slice(0, caret).replace(/\D/g, '').length - removedPrefixLength);
+                if (digits !== raw) write(digits, Math.min(position, digits.length));
             }
             onChange();
         });
-        if (kind === 'phone') field.addEventListener('paste', event => {
-            event.preventDefault();
-            const pasted = event.clipboardData?.getData('text') || '';
-            const normalized = normalizePhonePaste(pasted);
-            if (normalized) {
-                const full = /^\+380\d{9}$/.test(pasted.trim()) || /^0\d{9}$/.test(pasted.trim());
-                const start = field.selectionStart ?? field.value.length;
-                const end = field.selectionEnd ?? start;
-                const digits = (full ? normalized : field.value.slice(0, start) + normalized + field.value.slice(end)).slice(0, 9);
-                write(digits, full ? digits.length : Math.min(start + normalized.length, digits.length));
-            }
-            onChange();
-        });
+
     };
 
     const api = {

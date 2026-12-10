@@ -2,7 +2,11 @@
   "name": "roasted-coffee-site",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i ./css/tailwind.css -o ./css/style.css --minify"
+    "build:css": "tailwindcss -i ./css/tailwind.css -o ./css/style.css --minify",
+    "build": "npm run build:css && node scripts/build-site.mjs",
+    "test": "node --test tests/constructor/*.test.mjs tests/feedback/*.test.mjs tests/crp/*.test.mjs",
+    "test:feedback": "node --test tests/feedback/*.test.mjs",
+    "test:crp": "node --test tests/crp/*.test.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.13",

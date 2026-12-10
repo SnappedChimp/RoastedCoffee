@@ -1,2 +1,7 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="js/theme-init.js"></script><meta http-equiv="refresh" content="0;url=catalog.html"><link rel="stylesheet" href="css/theme.css"><title>Каталог — RoastedCoffee</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script data-theme-init>(() => {
+    let theme = 'light';
+    try { const saved = localStorage.getItem('roastedcoffee:theme:v1'); if (saved === 'dark' || saved === 'light') theme = saved; } catch {}
+    document.documentElement.dataset.theme = theme;
+})();</script><meta http-equiv="refresh" content="0;url=catalog.html"><link rel="stylesheet" href="css/theme.css"><title>Каталог — RoastedCoffee</title>
+
 </head><body><a href="catalog.html">Відкрити каталог</a></body></html>

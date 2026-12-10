@@ -18,7 +18,7 @@
       "shortDescription": "Шоколад · карамель",
       "description": "Бленд «Оксамит». Смаковий характер: шоколад, карамель. Оберіть вагу та помел під ваш спосіб приготування.",
       "image": {
-        "src": "assets/images/blend-velvet.jpg",
+        "src": "assets/images/blend-velvet.webp",
         "alt": "Бленд «Оксамит»",
         "placeholder": false
       },
@@ -80,7 +80,7 @@
       "shortDescription": "Шоколад · горіх",
       "description": "Бразилія «Тихий ранок». Смаковий характер: шоколад, горіх. Оберіть вагу та помел під ваш спосіб приготування.",
       "image": {
-        "src": "assets/images/blend-brazil.jpg",
+        "src": "assets/images/blend-brazil.webp",
         "alt": "Бразилія «Тихий ранок»",
         "placeholder": false
       },
@@ -142,7 +142,7 @@
       "shortDescription": "Ягоди · квіти",
       "description": "Ефіопія «Квіткова». Смаковий характер: ягоди, квіти. Оберіть вагу та помел під ваш спосіб приготування.",
       "image": {
-        "src": "assets/images/blend-ethiopia.jpg",
+        "src": "assets/images/blend-ethiopia.webp",
         "alt": "Ефіопія «Квіткова»",
         "placeholder": false
       },

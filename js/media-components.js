@@ -1,5 +1,5 @@
+let reviews, typing;
 function initReviews() {
-  console.log('RoastedCoffee: script loaded');
 
   if (typeof Swiper === 'undefined') {
     console.error('Swiper library failed to load');
@@ -17,7 +17,7 @@ function initReviews() {
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  new Swiper(container, {
+  reviews = new Swiper(container, {
     slidesPerView: 1,
     spaceBetween: 20,
     loop: true,
@@ -62,14 +62,8 @@ function initReviews() {
       },
     },
   });
+  syncPlayback();
 
-  console.log('Swiper initialized successfully');
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initReviews);
-} else {
-  initReviews();
 }
 
 // =========================
@@ -103,13 +97,6 @@ function initGallery() {
     dragToClose: true,
   });
 
-  console.log('Fancybox initialized successfully');
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initGallery);
-} else {
-  initGallery();
 }
 
 // =========================
@@ -137,7 +124,7 @@ function initTyped() {
     return;
   }
 
-  new Typed('#typed-text', {
+  typing = new Typed('#typed-text', {
     strings: [
       'Відкрийте нові смаки',
       'Знайдіть своє зерно',
@@ -155,11 +142,69 @@ function initTyped() {
     smartBackspace: true,
   });
 
-  console.log('Typed.js initialized successfully');
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTyped);
-} else {
-  initTyped();
+// Fetch large optional libraries only near their components; retain native links on failure.
+const resources = new Map();
+function loadResource(url, stylesheet = false) {
+  if (resources.has(url)) return resources.get(url);
+  const promise = new Promise((resolve, reject) => {
+    const node = document.createElement(stylesheet ? 'link' : 'script');
+    if (stylesheet) { node.rel = 'stylesheet'; node.href = url; }
+    else { node.src = url; node.async = true; }
+    node.onload = resolve;
+    node.onerror = () => { resources.delete(url); node.remove(); reject(new Error('Resource unavailable')); };
+    document.head.append(node);
+  });
+  resources.set(url, promise);
+  return promise;
 }
+function near(selector, callback) {
+  const element = document.querySelector(selector);
+  if (!element) return;
+  if (!('IntersectionObserver' in window)) { callback(); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); callback(); }
+  }, { rootMargin: '700px' });
+  observer.observe(element);
+}
+let galleryReady = false, galleryPending;
+function loadGallery() {
+  if (galleryReady) return Promise.resolve();
+  if (!galleryPending) galleryPending = Promise.all([
+    loadResource('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css', true),
+    loadResource('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js'),
+  ]).then(() => { initGallery(); galleryReady = true; }).catch(error => { galleryPending = null; throw error; });
+  return galleryPending;
+}
+near('.reviews-swiper', () => {
+  Promise.all([
+    loadResource('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css', true),
+    loadResource('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'),
+  ]).then(initReviews).catch(() => {}); // All reviews remain readable in the fallback layout.
+});
+near('.gallery-container', () => { loadGallery().catch(() => {}); });
+document.addEventListener('click', async event => {
+  const link = event.target.closest('[data-fancybox="coffee-gallery"]');
+  if (!link || galleryReady || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  if (link.getAttribute('aria-busy') === 'true') return;
+  link.setAttribute('aria-busy', 'true');
+  try { await loadGallery(); link.removeAttribute('aria-busy'); link.click(); }
+  catch { link.removeAttribute('aria-busy'); location.assign(link.href); }
+});
+const startTyped = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  loadResource('https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js').then(initTyped).catch(() => {});
+};
+if ('requestIdleCallback' in window) requestIdleCallback(startTyped, { timeout: 2000 });
+else setTimeout(startTyped, 500);
+// Pause timers off-screen and when cached; do not add unload/beforeunload listeners.
+function syncPlayback() {
+  const paused = document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (paused) { reviews?.autoplay?.stop(); typing?.stop(); }
+  else { reviews?.autoplay?.start(); typing?.start(); }
+}
+document.addEventListener('visibilitychange', syncPlayback);
+window.addEventListener('pagehide', () => { reviews?.autoplay?.stop(); typing?.stop(); });
+window.addEventListener('pageshow', syncPlayback);

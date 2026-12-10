@@ -2,6 +2,8 @@
 
 @source "../*.html";
 @source "../js/**/*.js";
+@source not "../js/app.js";
+@source not "../js/registration-modal.js";
 
 :root {
     --video-max-width: 80rem;

@@ -434,3 +434,8 @@
 #home #typed-toggle {
     margin-top: 16px;
 }
+/* Stable, readable layout before the optional carousel library is available. */
+.reviews-swiper:not(.swiper-initialized) .swiper-wrapper{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory}
+.reviews-swiper:not(.swiper-initialized) .swiper-slide{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box}
+@media(min-width:640px){.reviews-swiper:not(.swiper-initialized) .swiper-slide{flex-basis:calc((100% - 20px)/2)}}
+@media(min-width:1024px){.reviews-swiper:not(.swiper-initialized) .swiper-slide{flex-basis:calc((100% - 40px)/3)}}

@@ -1,0 +1,16 @@
+# HTML, JS and JSON retain Netlify default revalidation; do not cache them immutably.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Production CSS filenames include their content hash.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images use stable filenames; do not mark them immutable.
+/assets/images/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# Versioned local font files; originals are distributed under OFL.
+/assets/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
