@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   test-and-build:
-    name: Test and Build
+    name: Test, Build and Deploy
     runs-on: ubuntu-latest
 
     steps:
@@ -37,3 +37,10 @@ jobs:
 
       - name: Build website
         run: npm run build
+
+      - name: Deploy to Netlify
+        if: success() && github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: npx --yes netlify-cli deploy --prod --dir=dist
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
