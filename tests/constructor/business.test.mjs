@@ -29,11 +29,11 @@ test('ice and syrups contribute volume, dry extras do not', () => {
     const state = createInitialState();
     state.temperature = 'iced';
     state.syrups = [{ syrupId:'syrup-vanilla', volumeMl:10 }];
-    state.extras = [{ extraId:'extra-cocoa', amountG:2 }];
+    state.extras = [{ extraId:'extra-cinnamon', amountG:1 }];
     const result = deriveResults(state);
     assert.equal(result.capacity.totalVolumeMl,225);
     assert.equal(result.capacity.selectedCup.id,'cup-m');
-    assert.equal(result.pricing.totalKop,7084);
+    assert.equal(result.pricing.totalKop,6784);
 });
 test('manual overflow suggests larger cup, largest overflow remains controlled', () => {
     const state = createInitialState();

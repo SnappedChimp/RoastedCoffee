@@ -80,7 +80,15 @@ export function createDOM(html) {
             return media.get(query);
         },
     };
+    const location = { href: new URL('constructor.html', 'http://localhost/').href };
+    const history = {
+        replaceState(_state, _title, url) {
+            location.href = new URL(url, location.href).href;
+        },
+    };
+    window.location = location;
+    window.history = history;
     root.querySelector('.constructor-action').rect = { top: 680, bottom: 800, height: 120 };
     root.querySelector('.constructor-navbar').rect = { top: 0, bottom: 80, height: 80 };
-    return { document, window, root, media, flush() { while (frames.length) frames.shift()(); } };
+    return { document, window, root, media, location, history, flush() { while (frames.length) frames.shift()(); } };
 }
