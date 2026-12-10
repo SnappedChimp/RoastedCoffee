@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "currency": "UAH",
+  "products": [
+    {
+      "id": "dark-roast",
+      "slug": "dark-roast",
+      "name": "Бленд «Оксамит»",
+      "category": "blends",
+      "type": "coffee",
+      "country": "Бразилія",
+      "region": null,
+      "roast": "dark",
+      "tastingNotes": [
+        "шоколад",
+        "карамель"
+      ],
+      "shortDescription": "Шоколад · карамель",
+      "description": "Бленд «Оксамит». Смаковий характер: шоколад, карамель. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/blend-velvet.jpg",
+        "alt": "Бленд «Оксамит»",
+        "placeholder": false
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 4
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "dark-roast-250",
+          "weightGrams": 250,
+          "priceKop": 39000,
+          "demonstration": false,
+          "available": true
+        },
+        {
+          "id": "dark-roast-500",
+          "weightGrams": 500,
+          "priceKop": 78000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "dark-roast-1000",
+          "weightGrams": 1000,
+          "priceKop": 156000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": false,
+      "source": "existing",
+      "defaultVariantId": "dark-roast-250"
+    },
+    {
+      "id": "quiet-morning",
+      "slug": "quiet-morning",
+      "name": "Бразилія «Тихий ранок»",
+      "category": "single-origin",
+      "type": "coffee",
+      "country": "Бразилія",
+      "region": null,
+      "roast": "medium",
+      "tastingNotes": [
+        "шоколад",
+        "горіх"
+      ],
+      "shortDescription": "Шоколад · горіх",
+      "description": "Бразилія «Тихий ранок». Смаковий характер: шоколад, горіх. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/blend-brazil.jpg",
+        "alt": "Бразилія «Тихий ранок»",
+        "placeholder": false
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "quiet-morning-250",
+          "weightGrams": 250,
+          "priceKop": 42000,
+          "demonstration": false,
+          "available": true
+        },
+        {
+          "id": "quiet-morning-500",
+          "weightGrams": 500,
+          "priceKop": 84000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "quiet-morning-1000",
+          "weightGrams": 1000,
+          "priceKop": 168000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": false,
+      "source": "existing",
+      "defaultVariantId": "quiet-morning-250"
+    },
+    {
+      "id": "flower",
+      "slug": "flower",
+      "name": "Ефіопія «Квіткова»",
+      "category": "single-origin",
+      "type": "coffee",
+      "country": "Ефіопія",
+      "region": null,
+      "roast": "light",
+      "tastingNotes": [
+        "ягоди",
+        "квіти"
+      ],
+      "shortDescription": "Ягоди · квіти",
+      "description": "Ефіопія «Квіткова». Смаковий характер: ягоди, квіти. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/blend-ethiopia.jpg",
+        "alt": "Ефіопія «Квіткова»",
+        "placeholder": false
+      },
+      "flavorProfile": {
+        "acidity": 4,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "flower-250",
+          "weightGrams": 250,
+          "priceKop": 48000,
+          "demonstration": false,
+          "available": true
+        },
+        {
+          "id": "flower-500",
+          "weightGrams": 500,
+          "priceKop": 96000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "flower-1000",
+          "weightGrams": 1000,
+          "priceKop": 192000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": false,
+      "source": "existing",
+      "defaultVariantId": "flower-250"
+    },
+    {
+      "id": "velvet",
+      "slug": "velvet",
+      "name": "Колумбія «Медова»",
+      "category": "single-origin",
+      "type": "coffee",
+      "country": "Колумбія",
+      "region": null,
+      "roast": "medium",
+      "tastingNotes": [
+        "карамель",
+        "мед"
+      ],
+      "shortDescription": "Карамель · мед",
+      "description": "Колумбія «Медова». Смаковий характер: карамель, мед. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-medova.webp",
+        "alt": "Колумбія «Медова» — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "velvet-250",
+          "weightGrams": 250,
+          "priceKop": 45000,
+          "demonstration": false,
+          "available": true
+        },
+        {
+          "id": "velvet-500",
+          "weightGrams": 500,
+          "priceKop": 90000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "velvet-1000",
+          "weightGrams": 1000,
+          "priceKop": 180000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": false,
+      "source": "existing",
+      "defaultVariantId": "velvet-250"
+    },
+    {
+      "id": "filter-blend",
+      "slug": "filter-blend",
+      "name": "Бленд для фільтра",
+      "category": "blends",
+      "type": "coffee",
+      "country": "Бразилія",
+      "region": null,
+      "roast": "medium",
+      "tastingNotes": [],
+      "shortDescription": "Кава для щоденного заварювання",
+      "description": "Бленд для фільтра. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-filter-blend.webp",
+        "alt": "Бленд для фільтра — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "filter-blend-250",
+          "weightGrams": 250,
+          "priceKop": 22000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "filter-blend-500",
+          "weightGrams": 500,
+          "priceKop": 44000,
+          "demonstration": false,
+          "available": true
+        },
+        {
+          "id": "filter-blend-1000",
+          "weightGrams": 1000,
+          "priceKop": 88000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": false,
+      "source": "legacy",
+      "defaultVariantId": "filter-blend-500"
+    },
+    {
+      "id": "espresso-blend",
+      "slug": "espresso-blend",
+      "name": "Бленд для еспресо",
+      "category": "blends",
+      "type": "coffee",
+      "country": "Колумбія",
+      "region": null,
+      "roast": "dark",
+      "tastingNotes": [],
+      "shortDescription": "Кава для щоденного заварювання",
+      "description": "Бленд для еспресо. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-espresso-blend.webp",
+        "alt": "Бленд для еспресо — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 4
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "espresso-blend-250",
+          "weightGrams": 250,
+          "priceKop": 23000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "espresso-blend-500",
+          "weightGrams": 500,
+          "priceKop": 46000,
+          "demonstration": false,
+          "available": true
+        },
+        {
+          "id": "espresso-blend-1000",
+          "weightGrams": 1000,
+          "priceKop": 92000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": false,
+      "source": "legacy",
+      "defaultVariantId": "espresso-blend-500"
+    },
+    {
+      "id": "guatemala-antigua",
+      "slug": "guatemala-antigua",
+      "name": "Гватемала «Теплий вечір»",
+      "category": "single-origin",
+      "type": "coffee",
+      "country": "Гватемала",
+      "region": null,
+      "roast": "medium",
+      "tastingNotes": [
+        "какао",
+        "апельсин"
+      ],
+      "shortDescription": "Какао · апельсин",
+      "description": "Гватемала «Теплий вечір». Смаковий характер: какао, апельсин. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-guatemala-antigua.webp",
+        "alt": "Гватемала «Теплий вечір» — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "guatemala-antigua-250",
+          "weightGrams": 250,
+          "priceKop": 47000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "guatemala-antigua-500",
+          "weightGrams": 500,
+          "priceKop": 94000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "guatemala-antigua-1000",
+          "weightGrams": 1000,
+          "priceKop": 188000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": true,
+      "source": "demo",
+      "defaultVariantId": "guatemala-antigua-250"
+    },
+    {
+      "id": "kenya-berry",
+      "slug": "kenya-berry",
+      "name": "Кенія «Ягідний світанок»",
+      "category": "single-origin",
+      "type": "coffee",
+      "country": "Кенія",
+      "region": null,
+      "roast": "light",
+      "tastingNotes": [
+        "смородина",
+        "цитрус"
+      ],
+      "shortDescription": "Смородина · цитрус",
+      "description": "Кенія «Ягідний світанок». Смаковий характер: смородина, цитрус. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-kenya-berry.webp",
+        "alt": "Кенія «Ягідний світанок» — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 4,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "kenya-berry-250",
+          "weightGrams": 250,
+          "priceKop": 54000,
+          "demonstration": true,
+          "available": false
+        },
+        {
+          "id": "kenya-berry-500",
+          "weightGrams": 500,
+          "priceKop": 108000,
+          "demonstration": true,
+          "available": false
+        },
+        {
+          "id": "kenya-berry-1000",
+          "weightGrams": 1000,
+          "priceKop": 216000,
+          "demonstration": true,
+          "available": false
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": false,
+      "demonstration": true,
+      "source": "demo",
+      "defaultVariantId": "kenya-berry-250"
+    },
+    {
+      "id": "house-blend",
+      "slug": "house-blend",
+      "name": "Купаж «Щоденний ритуал»",
+      "category": "blends",
+      "type": "coffee",
+      "country": "Бразилія",
+      "region": null,
+      "roast": "medium",
+      "tastingNotes": [
+        "фундук",
+        "карамель"
+      ],
+      "shortDescription": "Фундук · карамель",
+      "description": "Купаж «Щоденний ритуал». Смаковий характер: фундук, карамель. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-house-blend.webp",
+        "alt": "Купаж «Щоденний ритуал» — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "house-blend-250",
+          "weightGrams": 250,
+          "priceKop": 41000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "house-blend-500",
+          "weightGrams": 500,
+          "priceKop": 82000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "house-blend-1000",
+          "weightGrams": 1000,
+          "priceKop": 164000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": true,
+      "source": "demo",
+      "defaultVariantId": "house-blend-250"
+    },
+    {
+      "id": "colombia-decaf",
+      "slug": "colombia-decaf",
+      "name": "Колумбія Decaf",
+      "category": "decaf",
+      "type": "coffee",
+      "country": "Колумбія",
+      "region": null,
+      "roast": "medium",
+      "tastingNotes": [
+        "шоколад",
+        "сухофрукти"
+      ],
+      "shortDescription": "Шоколад · сухофрукти",
+      "description": "Колумбія Decaf. Смаковий характер: шоколад, сухофрукти. Оберіть вагу та помел під ваш спосіб приготування.",
+      "image": {
+        "src": "assets/images/catalog-colombia-decaf.webp",
+        "alt": "Колумбія Decaf — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": {
+        "acidity": 2,
+        "sweetness": 4,
+        "body": 3,
+        "bitterness": 2
+      },
+      "profileDemonstration": true,
+      "variants": [
+        {
+          "id": "colombia-decaf-250",
+          "weightGrams": 250,
+          "priceKop": 49000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "colombia-decaf-500",
+          "weightGrams": 500,
+          "priceKop": 98000,
+          "demonstration": true,
+          "available": true
+        },
+        {
+          "id": "colombia-decaf-1000",
+          "weightGrams": 1000,
+          "priceKop": 196000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [
+        "whole",
+        "espresso",
+        "filter",
+        "turkish"
+      ],
+      "grindsDemonstration": true,
+      "available": true,
+      "demonstration": true,
+      "source": "demo",
+      "defaultVariantId": "colombia-decaf-250"
+    },
+    {
+      "id": "ceramic-dripper",
+      "slug": "ceramic-dripper",
+      "name": "Керамічна воронка",
+      "category": "accessories",
+      "type": "accessory",
+      "country": null,
+      "region": null,
+      "roast": null,
+      "tastingNotes": [],
+      "shortDescription": "Для вашого кавового ритуалу",
+      "description": "Керамічна воронка. Доповнення до домашнього приготування фільтр-кави.",
+      "image": {
+        "src": "assets/images/catalog-ceramic-dripper.webp",
+        "alt": "Керамічна воронка — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": null,
+      "profileDemonstration": false,
+      "variants": [
+        {
+          "id": "ceramic-dripper-unit",
+          "weightGrams": null,
+          "priceKop": 65000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [],
+      "grindsDemonstration": false,
+      "available": true,
+      "demonstration": true,
+      "source": "demo",
+      "defaultVariantId": "ceramic-dripper-unit"
+    },
+    {
+      "id": "filter-papers",
+      "slug": "filter-papers",
+      "name": "Паперові фільтри · 100 шт",
+      "category": "accessories",
+      "type": "accessory",
+      "country": null,
+      "region": null,
+      "roast": null,
+      "tastingNotes": [],
+      "shortDescription": "Для вашого кавового ритуалу",
+      "description": "Паперові фільтри · 100 шт.. Доповнення до домашнього приготування фільтр-кави.",
+      "image": {
+        "src": "assets/images/catalog-filter-papers.webp",
+        "alt": "Паперові фільтри · 100 шт. — ілюстративне зображення товару",
+        "placeholder": false,
+        "generated": true
+      },
+      "flavorProfile": null,
+      "profileDemonstration": false,
+      "variants": [
+        {
+          "id": "filter-papers-unit",
+          "weightGrams": null,
+          "priceKop": 24000,
+          "demonstration": true,
+          "available": true
+        }
+      ],
+      "grinds": [],
+      "grindsDemonstration": false,
+      "available": true,
+      "demonstration": true,
+      "source": "demo",
+      "defaultVariantId": "filter-papers-unit"
+    }
+  ]
+}

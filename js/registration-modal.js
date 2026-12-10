@@ -28,15 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-open-registration]").forEach((button) => {
         button.addEventListener("click", () => {
             trigger = button;
-            const mobileMenu = document.querySelector("#mobile-menu");
-            const menuTrigger = document.querySelector("#menu-trigger");
-
-            if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
-                mobileMenu.classList.add("hidden");
-                mobileMenu.setAttribute("aria-hidden", "true");
-                menuTrigger?.setAttribute("aria-expanded", "false");
-                menuTrigger?.setAttribute("aria-label", "Відкрити меню");
-            }
+            // The menu closes in capture phase before this modal opens.
+            if (button.closest('#mobile-menu')) trigger = document.querySelector('#menu-trigger');
 
             if (!dialog.open) dialog.showModal();
             document.body.classList.add("overflow-hidden");

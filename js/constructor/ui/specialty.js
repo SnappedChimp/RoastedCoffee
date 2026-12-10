@@ -45,7 +45,7 @@ export function renderSpecialty(root, state, derived) {
         name: component.bean.label + ' · ' + component.bean.country + ' / ' + component.bean.region + ' · ' +
             component.roastLabel + ' · ' + component.percentage + '% · ' + component.massG.toFixed(2) + ' г',
         details: component.bean.country + ', ' + component.bean.region + ' · ' + component.bean.processingMethod +
-            ' · ' + component.roastLabel + '. ' + component.bean.description + ' Частка: ' + component.percentage + '%.'
+            ' · ' + component.roastLabel + '. ' + 'Частка: ' + component.percentage + '%.'
     }));
     text('blend-composition', descriptions.map(item => item.name).join('; ') || 'Немає валідного складу бленду.');
     text('blend-mass', derived.blend ? `Загальна маса: ${derived.blend.totalMassG.toFixed(2)} г · Сума часток: ${derived.blend.totalPercentage}%` : 'Масу не визначено.');

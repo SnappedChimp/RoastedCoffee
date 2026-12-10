@@ -67,17 +67,24 @@ test('UI integration with the centralized Store', async (t) => {
             assert(!select('panel-beans').hidden && !select('panel-base').hidden);
             for (const trigger of root.querySelectorAll('[data-accordion]')) assert.equal(select(trigger.attrs['aria-controls']).hidden, trigger.attrs['aria-expanded'] !== 'true');
         });
-        await t.test('menu open, Escape, Tab wrapping and desktop focus still work', () => {
+        await t.test('dropdown toggle, Escape, outside click, focus exit and desktop transition', () => {
             const trigger = select('constructor-menu-trigger'), menu = select('constructor-mobile-menu');
-            trigger.emit('click'); assert(!menu.hidden); assert.equal(document.activeElement, select('constructor-menu-close'));
-            const items = menu.querySelectorAll('a[href], button:not([disabled])');
-            items.at(-1).focus(); let prevented = false;
-            document.emit('keydown', { key:'Tab', shiftKey:false, preventDefault() { prevented = true; } });
-            assert(prevented); assert.equal(document.activeElement, items[0]);
+            trigger.focus(); trigger.emit('click');
+            assert(menu.popoverOpen); assert.equal(document.activeElement, trigger);
+            assert.equal(trigger.getAttribute('aria-controls'), 'constructor-mobile-menu');
+            assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+            assert.equal(root.style.position, undefined);
+            assert.equal(menu.style.values['--menu-width'], '390px');
+            trigger.emit('click'); assert(!menu.popoverOpen);
+            trigger.emit('keydown', { key:'ArrowDown', preventDefault() {} });
+            assert.equal(document.activeElement, menu.querySelector('a[href]'));
             document.emit('keydown', { key:'Escape', preventDefault() {} });
-            assert(menu.hidden); assert.equal(document.activeElement, trigger);
+            assert(!menu.popoverOpen); assert.equal(document.activeElement, trigger);
+            trigger.emit('click'); document.emit('pointerdown', { target: root }); assert(!menu.popoverOpen);
+            trigger.emit('click'); document.emit('focusin', { target: root }); assert(!menu.popoverOpen);
+            trigger.emit('click'); menu.querySelector('a[href]').emit('click'); assert(!menu.popoverOpen);
             trigger.emit('click'); media.get('(min-width:1280px)').change(true);
-            assert(menu.hidden); assert.equal(document.activeElement, root.querySelector('.constructor-navbar a[aria-current="page"]'));
+            assert(!menu.popoverOpen); assert.equal(document.activeElement, root.querySelector('.constructor-navbar a[aria-current="page"]'));
         });
         const change = (id, value, event = 'change') => { select(id).value = String(value); select(id).emit(event); };
         const ingredientText = () => select('active-ingredients').children.map((item) => item.textContent).join(' | ');
@@ -138,14 +145,22 @@ test('UI integration with the centralized Store', async (t) => {
             change('milk-volume', 0, 'input'); assert.equal(select('milk-kind').value, ''); assert(select('milk-kind').disabled);
             change('milk-volume', 10, 'input'); assert.equal(select('milk-kind').value, catalog.defaultMilkId);
         });
-        await t.test('multi-syrup UI constrains shared capacity and removes inactive ingredients', () => {
+        await t.test('syrup sliders retain independent scales and values while shared limits are validated', () => {
             const vanilla=select('amount-syrup-vanilla'),caramel=select('amount-syrup-caramel');
             change('amount-syrup-vanilla', 15, 'input'); change('amount-syrup-caramel', 25, 'input');
-            assert.equal(vanilla.max, '15'); assert.equal(select('amount-syrup-hazelnut').max, '0');
+            assert.equal(vanilla.max, '40'); assert.equal(select('amount-syrup-hazelnut').max, '40');
             assert.match(ingredientText(), /Ваніль · 15 мл/); assert.match(ingredientText(), /Карамель · 25 мл/);
-            change('amount-syrup-vanilla', 20, 'input'); assert.equal(vanilla.value,'15');
+            change('amount-syrup-vanilla', 20, 'input'); assert.equal(vanilla.value,'20');
+            assert.equal(caramel.value,'25'); assert.equal(caramel.max,'40');
+            assert(select('validation-errors').children.some(item => /Сиропи: максимум 40 мл/.test(item.textContent)));
+            const syrupValues = root.querySelectorAll('[data-syrup-id]').map(input => input.value);
+            change('milk-volume', 50, 'input'); change('water-volume', 100, 'input');
+            assert.equal(select('milk-volume').value,'50');
+            assert.deepEqual(root.querySelectorAll('[data-syrup-id]').map(input => input.value), syrupValues);
             change('amount-syrup-caramel', 0, 'input'); assert(!ingredientText().includes('Карамель'));
-            assert.equal(vanilla.max,'40'); assert.equal(select('amount-syrup-hazelnut').max,'25');
+            assert.equal(vanilla.value,'20');
+            assert.equal(vanilla.max,'40'); assert.equal(select('amount-syrup-hazelnut').max,'40');
+            assert(!select('validation-errors').children.some(item => /Сиропи: максимум/.test(item.textContent)));
             assert.equal(select('amount-syrup-caramel'),caramel);
         });
         await t.test('extras, temperature and manual/auto cup update only text and control state', () => {

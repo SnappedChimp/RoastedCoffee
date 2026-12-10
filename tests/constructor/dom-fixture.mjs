@@ -8,7 +8,7 @@ export function createDOM(html) {
             this.disabled = 'disabled' in attrs; this.value = attrs.value || '';
             this.dataset = { accordion: attrs['data-accordion'] };
             this.events = {}; this.replaceCount = 0;
-            this.rect = { top: 200, bottom: 244, height: 44 };
+            this.rect = { top: 0, bottom: 80, left: 0, right: 390, width: 390, height: 80 };
             this.style = { values: {}, setProperty(key, value) { this.values[key] = value; } };
             this.classList = { toggle: (name, enabled) => {
                 const classes = new Set((this.attrs.class || '').split(' '));
@@ -23,6 +23,8 @@ export function createDOM(html) {
         addEventListener(key, fn) { (this.events[key] ??= []).push(fn); }
         removeEventListener(key, fn) { this.events[key] = (this.events[key] || []).filter((item) => item !== fn); }
         emit(key, event = {}) { for (const fn of this.events[key] || []) fn(event); }
+        showPopover() { this.popoverOpen = true; }
+        hidePopover() { this.popoverOpen = false; this.emit("beforetoggle", {newState: "closed"}); }
         focus() { document.activeElement = this; }
         contains(child) { for (let item = child; item; item = item.parent) if (item === this) return true; return false; }
         getBoundingClientRect() { return this.rect; }
@@ -68,9 +70,10 @@ export function createDOM(html) {
     document.createElement = (tag) => new Element(tag);
     document.documentElement = container.querySelector('html');
     document.activeElement = root;
+    document.body = root;
     const frames = [], media = new Map();
     const window = {
-        innerHeight: 800, scrollBy() {}, addEventListener() {},
+        innerWidth: 390, innerHeight: 800, scrollX: 0, scrollY: 0, scrollTo() {}, scrollBy() {}, addEventListener() {},
         requestAnimationFrame(fn) { frames.push(fn); return frames.length; },
         matchMedia(query) {
             if (!media.has(query)) media.set(query, { matches: query.includes('max-width'), callbacks: [], addEventListener(key, fn) { this.callbacks.push(fn); }, change(value) { this.matches = value; this.callbacks.forEach((fn) => fn()); } });

@@ -157,10 +157,11 @@ document.addEventListener("DOMContentLoaded", () => {
             top: document.body.style.top,
             width: document.body.style.width
         };
+        const lockedWidth = document.documentElement.clientWidth;
         document.body.style.overflow = "hidden";
         document.body.style.position = "fixed";
         document.body.style.top = `-${scrollPosition}px`;
-        document.body.style.width = "100%";
+        document.body.style.width = `${lockedWidth}px`;
     };
 
     const restorePageScroll = () => {

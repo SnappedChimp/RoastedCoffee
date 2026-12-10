@@ -1,25 +1,23 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<script src="js/theme-init.js"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Контакти — Смажена кава</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/site-header.js" defer></script>
+    <script type="module" src="js/site-header.js"></script>
     <script src="js/feedback-form.js" defer></script>
+<link rel="stylesheet" href="css/theme.css">
+<script type="module" src="js/theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/cart.css"><script type="module" src="js/cart/cart.js"></script>
 </head>
 <body>
-    <main class="page-artwork hidden lg:block" data-page="contacts">
-        <img src="figma/contacts.svg" alt="Контактна інформація «Смажена кава»">
-        <span class="artwork-button-hover" style="left:86.944%;top:1.015%;width:10.833%;height:1.139%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:50.764%;top:38.740%;width:15.139%;height:0.994%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:50.226%;top:49.788%;width:13.924%;height:1.025%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:52.448%;top:64.372%;width:15.451%;height:1.025%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:8.889%;top:73.192%;width:11.875%;height:0.994%" aria-hidden="true"></span>
-    </main>
-    <main class="mobile-page lg:hidden">
+    
+    <main class="mobile-page legacy-content">
         <!-- Header -->
-        <site-header mobile-only></site-header>
+        <site-header></site-header>
         <div class="mobile-content">
             <section class="pb-8 pt-14">
                 <p class="mobile-eyebrow mb-4">Контакти</p>
@@ -158,7 +156,7 @@
             <footer class="mobile-footer">
                 <p class="font-serif text-2xl">Смажена кава</p>
                 <nav class="mt-6 grid grid-cols-2 gap-3 text-sm" aria-label="Навігація сайтом">
-                    <a href="index.html">Головна</a><a href="katalog.html">Каталог</a>
+                    <a href="index.html">Головна</a><a href="catalog.html">Каталог</a>
                     <a href="constructor.html">Конструктор</a><a href="about-us.html">Про нас</a>
                     <a href="services.html">Послуги</a><a href="blog.html">Блог</a>
                 </nav>

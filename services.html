@@ -1,25 +1,26 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<script src="js/theme-init.js"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Послуги — Смажена кава</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/site-header.js" defer></script>
+    <script type="module" src="js/site-header.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<script type="module" src="js/theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/cart.css"><script type="module" src="js/cart/cart.js"></script>
 </head>
 <body>
-    <main class="page-artwork hidden lg:block" data-page="services">
-        <img src="figma/services.svg" alt="Послуги «Смажена кава»">
-        <span class="artwork-button-hover" style="left:86.944%;top:0.974%;width:10.833%;height:1.093%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:8.889%;top:74.274%;width:14.236%;height:0.954%" aria-hidden="true"></span>
-    </main>
-    <main class="mobile-page lg:hidden">
+    
+    <main class="mobile-page legacy-content">
         <!-- Header -->
-        <site-header mobile-only></site-header>
+        <site-header></site-header>
         <div class="mobile-content">
             <section class="pb-9 pt-14">
                 <p class="mobile-eyebrow mb-4">Послуги для домашнього баристи</p>
-                <h1 class="mobile-title">Обирайте каву без ризику й зайвих здогадок.</h1>
+                <h1 class="mobile-title">Обирайте каву без ризику й зайвих здогадок</h1>
                 <p class="mobile-lead mt-6">Допоможемо відчути різницю між зернами, знайти свій рецепт і отримувати стабільно смачну чашку у вас вдома.</p>
             </section>
             <div class="mobile-art-panel bg-[linear-gradient(145deg,#E8E2DB,#B69370_55%,#324A2E)]"></div>
@@ -45,7 +46,7 @@
             <footer class="mobile-footer">
                 <p class="font-serif text-2xl">Смажена кава</p>
                 <nav class="mt-6 grid grid-cols-2 gap-3 text-sm" aria-label="Навігація сайтом">
-                    <a href="index.html">Головна</a><a href="katalog.html">Каталог</a>
+                    <a href="index.html">Головна</a><a href="catalog.html">Каталог</a>
                     <a href="constructor.html">Конструктор</a><a href="about-us.html">Про нас</a>
                     <a href="blog.html">Блог</a><a href="contacts.html">Контакти</a>
                 </nav>

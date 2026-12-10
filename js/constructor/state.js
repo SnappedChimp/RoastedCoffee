@@ -1,3 +1,4 @@
+import { normalizeConfiguration } from './configuration.js';
 import { changeBlend } from './engines/blend.js';
 import { inRange, available } from './engines/checks.js';
 import { catalog } from './catalog.js';
@@ -76,7 +77,7 @@ function reducer(state, action) {
         case 'SET_SYRUP_VOLUME': {
             if (!available(catalog.syrups, action.syrupId) || !inRange(action.volumeMl, catalog.ranges.syrupVolumeMl)) break;
             const others = state.syrups.filter((entry) => entry.syrupId !== action.syrupId);
-            if (others.reduce((sum, entry) => sum + entry.volumeMl, 0) + action.volumeMl > catalog.limits.totalSyrupVolumeMl) break;
+            // Shared limits are completion validation; editing each syrup stays independent.
             const syrups = action.volumeMl === 0 ? others : [...others, { syrupId: action.syrupId, volumeMl: action.volumeMl }];
             next = { ...state, syrups: syrups.sort((a, b) => a.syrupId.localeCompare(b.syrupId)) };
             break;
@@ -140,6 +141,15 @@ export function createStore() {
 
     return Object.freeze({
         getState: () => state,
+        restoreConfiguration(configuration) {
+            const restored = deepFreeze(normalizeConfiguration(configuration));
+            const previous = state;
+            state = restored;
+            for (const listener of [...listeners]) {
+                try { listener(state, previous); } catch (error) { console.error('Constructor restore listener failed.', error); }
+            }
+            return state;
+        },
         dispatch,
         subscribe(listener) {
             if (typeof listener !== 'function') return () => {};

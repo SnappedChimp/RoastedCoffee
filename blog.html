@@ -1,68 +1,41 @@
-<!doctype html>
-<html lang="uk">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Блог — Смажена кава</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/site-header.js" defer></script>
-</head>
-<body>
-    <main class="page-artwork hidden lg:block" data-page="blog">
-        <img src="figma/blog.svg" alt="Статті та поради у блозі «Смажена кава»">
-        <span class="artwork-button-hover" style="left:86.944%;top:1.239%;width:10.833%;height:1.390%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:7.187%;top:29.285%;width:10.347%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:37.373%;top:29.285%;width:10.347%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:67.558%;top:29.285%;width:10.347%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:7.187%;top:42.960%;width:10.347%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:37.373%;top:43.592%;width:10.347%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:67.558%;top:42.960%;width:10.347%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:8.854%;top:56.357%;width:15.486%;height:1.239%" aria-hidden="true"></span>
-        <span class="artwork-button-hover" style="left:61.059%;top:66.311%;width:9.340%;height:1.251%" aria-hidden="true"></span>
-    </main>
-    <main class="mobile-page lg:hidden">
-        <!-- Header -->
-        <site-header mobile-only></site-header>
-        <div class="mobile-content">
-            <section class="pb-8 pt-14">
-                <p class="mobile-eyebrow mb-4">Блог</p>
-                <h1 class="mobile-title">Більше про смак і заварювання</h1>
-                <p class="mobile-lead mt-5">Нотатки, рецепти й поради для ваших щоденних кавових ритуалів.</p>
-            </section>
-            <div class="mb-8 flex flex-wrap gap-2" aria-label="Теми блогу">
-                <span class="mobile-chip is-active">Усі матеріали</span>
-                <span class="mobile-chip">Заварювання</span>
-                <span class="mobile-chip">Зерно</span>
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><script src="js/theme-init.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Блог — Смажена кава</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/cart.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/article.css"><script type="module" src="js/site-header.js"></script><script type="module" src="js/theme.js"></script><script type="module" src="js/cart/cart.js"></script></head><body><site-header></site-header><main class="blog-shell"><h1>Більше про смак і заварювання</h1><p>Нотатки, рецепти й поради для ваших щоденних кавових ритуалів.</p><section class="blog-grid" aria-label="Статті"><article class="blog-card"><img src="assets/images/hero-pour-over.jpg" alt="Кава, заварена через пуровер" loading="lazy"><div class="blog-card-body"><p>Заварювання · 2 хв читання</p><h2>Пуровер удома: простий рецепт чистого смаку</h2><p>Пуровер дає змогу відчути легкість і виразні ноти зерна. Почніть з одного простого рецепта, а потім змінюйте по одному параметру, прислухаючись до смаку.</p><a href="article.html?id=pour-over">Читати статтю</a></div></article><article class="blog-card"><img src="assets/images/blend-velvet.jpg" alt="Кава та пакування фірмового купажу" loading="lazy"><div class="blog-card-body"><p>Зерно · 2 хв читання</p><h2>Як читати смакові ноти на пакеті</h2><p>Шоколад, ягоди чи цитрус на етикетці — підказки для вибору кави. Вони описують враження від чашки, а не обіцяють смак десерту або соку.</p><a href="article.html?id=flavor-notes">Читати статтю</a></div></article><article class="blog-card"><img src="assets/images/blend-brazil.jpg" alt="Кава для приготування у гейзерній кавоварці" loading="lazy"><div class="blog-card-body"><p>Рецепти · 2 хв читання</p><h2>Гейзерна кавоварка без гіркоти</h2><p>Гейзерна кавоварка готує насичену чашку без складного обладнання. Рівномірний нагрів, правильний помел і своєчасне завершення допоможуть уникнути зайвої гіркоти.</p><a href="article.html?id=moka-pot">Читати статтю</a></div></article></section></main><footer>
+        <div class="bg-[#222222] text-white">
+            <div class="mx-auto max-w-[1440px] px-5 py-12 sm:px-10 sm:py-14 lg:px-20">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+                    <a class="w-fit shrink-0 font-['Fraunces',serif] text-2xl font-semibold text-white transition-colors hover:text-[#EFEAE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" href="index.html#home">Смажена кава</a>
+                    <p class="text-base font-medium leading-6">Зерно з характером. Кава для вашого дому.<br>Конструктор міксу · Персональний підбір</p>
+                </div>
+                <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-[1fr_400px]">
+                    <nav class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium" aria-label="Навігація у підвалі">
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="catalog.html">Каталог</a>
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="index.html#about">Про нас</a>
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="index.html#services">Послуги</a>
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="index.html#blog">Блог</a>
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="index.html#contacts">Контакти</a>
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="index.html#atmosphere">Атмосфера</a>
+                    </nav>
+                    <div class="text-sm font-medium leading-6">
+                        <p class="font-semibold">Завжди раді розмові</p>
+                        <a class="block hover:underline" href="mailto:hello@smazhena.example">hello@smazhena.example</a>
+                        <a class="block hover:underline" href="tel:+380440000000">+380 (44) 000-00-00</a>
+                        <p>Пн–пт · 09:00–18:00</p>
+                        <p><a class="hover:underline" href="https://www.instagram.com/">Інстаграм</a> · <a class="hover:underline" href="https://t.me/">Телеграм</a></p>
+                        
+                    </div>
+                </div>
+                <div class="mt-8 grid gap-4 border-t border-white/15 pt-6 text-sm leading-6 text-white/75 sm:grid-cols-3">
+                    <p id="privacy"><span class="font-semibold text-white">Конфіденційність.</span> Використовуємо ваші дані лише для відповіді на запит. <a class="underline underline-offset-2 hover:no-underline" href="mailto:hello@smazhena.example">Запитати нас</a>.</p>
+                    <p id="delivery"><span class="font-semibold text-white">Оплата й отримання</span> Самовивіз із магазину. Оплата при отриманні.</p>
+                    <p id="returns"><span class="font-semibold text-white">Повернення.</span> Напишіть нам щодо повернення чи обміну — допоможемо розібратися.</p>
+                </div>
+                <div class="mt-10 flex flex-col gap-6 border-t border-white/15 pt-5 text-sm font-medium sm:flex-row sm:items-center sm:justify-between">
+                    <nav class="flex flex-wrap gap-x-6 gap-y-3" aria-label="Юридична інформація">
+                        <a class="underline underline-offset-2 hover:no-underline" href="index.html#privacy">Конфіденційність</a>
+                        <a class="underline underline-offset-2 hover:no-underline" href="index.html#delivery">Оплата й отримання</a>
+                        <a class="underline underline-offset-2 hover:no-underline" href="index.html#returns">Повернення</a>
+                    </nav>
+                    <p>© 2026 Смажена кава</p>
+                </div>
             </div>
-            <section class="grid gap-4">
-                <article class="mobile-card">
-                    <div class="mb-5 h-44 rounded-2xl bg-[linear-gradient(145deg,#B69370,#FFFCF8_55%,#324A2E)]"></div>
-                    <p class="mobile-eyebrow">Заварювання · 5 хв читання</p>
-                    <h2 class="mt-2 font-serif text-2xl leading-tight">V60 вдома: простий рецепт для чистого смаку</h2>
-                    <p class="mt-3 leading-relaxed text-coffee-ink/65">Кілька зрозумілих кроків, щоб розкрити зерно у вашій ранковій чашці.</p>
-                </article>
-                <article class="mobile-card">
-                    <div class="mb-5 h-44 rounded-2xl bg-[linear-gradient(145deg,#4A3627,#B69370_55%,#2A2622)]"></div>
-                    <p class="mobile-eyebrow">Зерно · 4 хв читання</p>
-                    <h2 class="mt-2 font-serif text-2xl leading-tight">Як читати смакові ноти на пакеті</h2>
-                    <p class="mt-3 leading-relaxed text-coffee-ink/65">Пояснюємо, як опис зерна підказує, чого чекати від чашки.</p>
-                </article>
-                <article class="mobile-card">
-                    <div class="mb-5 h-44 rounded-2xl bg-[linear-gradient(145deg,#B69370,#F5F0EB_55%,#4A3627)]"></div>
-                    <p class="mobile-eyebrow">Рецепти · 6 хв читання</p>
-                    <h2 class="mt-2 font-serif text-2xl leading-tight">Гейзер без гіркоти: п'ять простих кроків</h2>
-                    <p class="mt-3 leading-relaxed text-coffee-ink/65">Невеликі зміни, що допоможуть отримати м'яку й збалансовану каву.</p>
-                </article>
-            </section>
-            <footer class="mobile-footer">
-                <p class="font-serif text-2xl">Смажена кава</p>
-                <nav class="mt-6 grid grid-cols-2 gap-3 text-sm" aria-label="Навігація сайтом">
-                    <a href="index.html">Головна</a><a href="katalog.html">Каталог</a>
-                    <a href="constructor.html">Конструктор</a><a href="about-us.html">Про нас</a>
-                    <a href="services.html">Послуги</a><a href="contacts.html">Контакти</a>
-                </nav>
-            </footer>
         </div>
-    </main>
-</body>
-</html>
+    </footer></body></html>

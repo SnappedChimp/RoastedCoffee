@@ -1,3 +1,5 @@
+import { bindConstructorCart } from './cart-bridge.js';
+import { bindMobileMenu } from '../mobile-menu.mjs';
 import { bindCompletion } from './ui/completion.js';
 import { deriveResults } from './engines/validation.js';
 import { createStore } from './state.js';
@@ -36,7 +38,8 @@ if (root) {
     }
 
     bindConfigurationEvents(root, store, renderUI);
-    bindCompletion(root, store, renderUI);
+    const preview = bindCompletion(root, store, renderUI);
+    bindConstructorCart(root, store, preview);
     triggers.forEach((trigger) => {
         trigger.addEventListener('click', () => {
             const key = trigger.dataset.accordion;
@@ -51,52 +54,12 @@ if (root) {
 
 // Local navigation only: the landing's other event handlers are not loaded here.
 if (root) {
-    const menu = root.querySelector('#constructor-mobile-menu');
-    const menuTrigger = root.querySelector('#constructor-menu-trigger');
-    const menuClose = root.querySelector('#constructor-menu-close');
-    const desktopNavigation = window.matchMedia('(min-width:1280px)');
-    let menuOpen = false;
-
-    function setMenuOpen(open, restoreFocus = true) {
-        menuOpen = open;
-        menu.hidden = !open;
-        menu.classList.toggle('hidden', !open);
-        menu.setAttribute('aria-hidden', String(!open));
-        menuTrigger.setAttribute('aria-expanded', String(open));
-        menuTrigger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
-        if (open) menuClose.focus();
-        else if (restoreFocus) menuTrigger.focus();
-    }
-
-    menuTrigger.addEventListener('click', () => setMenuOpen(!menuOpen));
-    menuClose.addEventListener('click', () => setMenuOpen(false));
-    menu.querySelectorAll('a[href]').forEach((link) => {
-        link.addEventListener('click', () => setMenuOpen(false, false));
-    });
-    document.addEventListener('keydown', (event) => {
-        if (!menuOpen || desktopNavigation.matches || (root.querySelector('#completion-dialog').open || root.querySelector('#confirmation-dialog').open)) return;
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            setMenuOpen(false);
-        } else if (event.key === 'Tab') {
-            const items = [...menu.querySelectorAll('a[href], button:not([disabled])')];
-            const first = items[0];
-            const last = items.at(-1);
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
-        }
-    });
-    desktopNavigation.addEventListener('change', () => {
-        const focusWasInMenu = menu.contains(document.activeElement) || document.activeElement === menuTrigger;
-        if (desktopNavigation.matches) {
-            setMenuOpen(false, false);
-            if (focusWasInMenu) root.querySelector('.constructor-navbar a[aria-current="page"]').focus();
-        }
+    bindMobileMenu({
+        menu: root.querySelector('#constructor-mobile-menu'),
+        anchor: root.querySelector('[data-menu-anchor]'),
+        trigger: root.querySelector('#constructor-menu-trigger'),
+        desktopQuery: '(min-width:1280px)',
+        desktopFocus: root.querySelector('.constructor-navbar a[aria-current="page"]'),
     });
 
     const action = root.querySelector('.constructor-action');
@@ -117,7 +80,7 @@ if (root) {
             target.style.setProperty('--constructor-keyboard-offset', `${keyboardOffset}px`);
         }
         const focused = document.activeElement;
-        if (!(root.querySelector('#completion-dialog').open || root.querySelector('#confirmation-dialog').open) && phoneLayout.matches && root.contains(focused) && focused.matches('input, select, textarea, button, a[href]') && !root.querySelector('.constructor-navbar').contains(focused) && !action.contains(focused)) {
+        if (!document.querySelector('dialog[open]') && phoneLayout.matches && root.contains(focused) && focused.matches('input, select, textarea, button, a[href]') && !root.querySelector('.constructor-navbar').contains(focused) && !action.contains(focused)) {
             const bounds = focused.getBoundingClientRect();
             const bottom = action.getBoundingClientRect().top - 12;
             const top = root.querySelector('.constructor-navbar').getBoundingClientRect().bottom + 12;

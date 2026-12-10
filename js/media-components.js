@@ -133,15 +133,15 @@ function initTyped() {
   ).matches;
 
   if (reducedMotion) {
-    target.textContent = 'Відкрийте нові смаки.';
+    target.textContent = 'Відкрийте нові смаки';
     return;
   }
 
   new Typed('#typed-text', {
     strings: [
-      'Відкрийте нові смаки.',
-      'Знайдіть своє зерно.',
-      'Створіть власний купаж.',
+      'Відкрийте нові смаки',
+      'Знайдіть своє зерно',
+      'Створіть власний купаж',
     ],
 
     typeSpeed: 50,

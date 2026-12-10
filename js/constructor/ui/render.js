@@ -35,12 +35,11 @@ export function renderConfiguration(root, state, derived) {
     root.querySelectorAll('[data-syrup-id]').forEach((input) => {
         const id = input.getAttribute('data-syrup-id');
         const amount = state.syrups.find((item) => item.syrupId === id)?.volumeMl || 0;
-        input.max = String(Math.min(catalog.ranges.syrupVolumeMl.max, catalog.limits.totalSyrupVolumeMl - syrupTotal + amount));
         if (input.value !== String(amount)) input.value = String(amount);
         input.setAttribute('aria-valuetext', `${amount} мл`);
         text(`value-${id}`, `${amount} мл`);
     });
-    text('syrup-total', `Сиропи: ${syrupTotal} / ${catalog.limits.totalSyrupVolumeMl} мл. Спільний ліміт: якщо він вичерпаний, спершу зменште інший сироп.`);
+    text('syrup-total', `Сиропи: ${syrupTotal} / ${catalog.limits.totalSyrupVolumeMl} мл`);
     root.querySelectorAll('[data-extra-id]').forEach((input) => {
         input.checked = state.extras.some((item) => item.extraId === input.getAttribute('data-extra-id'));
     });
@@ -56,7 +55,7 @@ export function renderConfiguration(root, state, derived) {
     node('cup-size').children[0].textContent = state.cup.selectionMode === 'auto' ? cup : 'Оберіть розмір';
     text('summary-cup', cup);
     text('cup-summary', `Чашка: ${cup}. ${derived.capacity.isValid ? 'Місткість достатня.' : 'Перевірте повідомлення нижче.'}`);
-    node('coffee-required').hidden = state.coffee.shots > 0;
+    node('coffee-required').hidden = true; // The validation list already gives the concrete espresso error.
 
     const ingredients = ingredientLines(state);
     const list = node('active-ingredients');
@@ -68,11 +67,10 @@ export function renderConfiguration(root, state, derived) {
     node('empty-ingredients').hidden = ingredients.length > 0;
     const money = formatMoney;
     text('volume-value', Number.isFinite(derived.capacity.totalVolumeMl) ? `${derived.capacity.totalVolumeMl} мл` : '— мл');
-    text('volume-note', Number.isFinite(derived.capacity.requiredCapacityMl)
-        ? `З резервом: ${derived.capacity.requiredCapacityMl} мл · демонстраційна модель` : 'Об’єм неможливо визначити');
+    node('volume-note').hidden = true;
     text('total-price', money(derived.pricing.totalKop));
     node('blocking-errors').hidden = derived.errors.length === 0;
-    text('validation-status', derived.isValid ? 'Конфігурація коректна за демонстраційною моделлю.' : 'Виправте блокувальні помилки.');
+    text('validation-status', derived.isValid ? 'Напій готовий до замовлення' : '');
     const updateRows = (id, data, build) => {
         const element = node(id);
         const signature = JSON.stringify(data);
@@ -87,10 +85,11 @@ export function renderConfiguration(root, state, derived) {
         const amount = document.createElement('dd'); amount.textContent = money(line.amountKop);
         row.replaceChildren(term, amount); return row;
     });
-    for (const [id, issues] of [['validation-errors', derived.errors], ['validation-warnings', derived.warnings]]) {
+    for (const [id, issues] of [['validation-errors', derived.errors], ['validation-warnings', derived.warnings.filter(item => item.code !== 'DEMONSTRATION')]]) {
         updateRows(id, issues, (item) => { const li = document.createElement('li'); li.textContent = item.message; return li; });
     }
 
+    root.querySelector('[data-warnings]').hidden = !derived.warnings.some(item => item.code !== 'DEMONSTRATION');
     renderSpecialty(root, state, derived);
     renderPreview(root, state, derived);
 }

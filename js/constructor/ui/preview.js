@@ -24,8 +24,9 @@ export function renderPreview(root, state, derived) {
     }
     const description = preview.layers.filter(layer=>layer.volumeMl>0).map(layer=>layer.label + ': ' + layer.volumeMl + ' мл').join('; ') || 'Порожня чашка';
     root.querySelector('#drink-description').textContent = description;
-    root.querySelector('#preview-caption').textContent = 'Схематичні шари, без моделювання змішування. Масштаб: ' + preview.scaleMl + ' мл.' +
-        (preview.fallback ? ' Найбільша чашка лише для масштабу; відповідну чашку не вибрано.' : '');
+    const caption = root.querySelector('#preview-caption');
+    caption.textContent = derived.capacity.selectedCup ? `Об’єм чашки: ${derived.capacity.selectedCup.capacityMl} мл` : '';
+    caption.hidden = !derived.capacity.selectedCup;
     const legend = root.querySelector('#preview-legend');
     if (legend.getAttribute('data-content') !== description) {
         legend.setAttribute('data-content', description);

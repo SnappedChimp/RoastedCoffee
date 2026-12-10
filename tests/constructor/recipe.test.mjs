@@ -98,13 +98,16 @@ for(const [type,key] of [['SET_MILK_VOLUME','milk'],['SET_WATER_VOLUME','water']
     assert.equal(calls,0);
 });
 
-test('multiple syrups use unique IDs, shared 40ml limit, replacement and zero removal',()=>{
+test('multiple syrups have independent quantities, unique IDs, replacement and zero removal',()=>{
     const store=createStore();const set=(syrupId,volumeMl)=>store.dispatch({type:'SET_SYRUP_VOLUME',syrupId,volumeMl});
     set('syrup-vanilla',15);set('syrup-caramel',25);const full=store.getState();
     assert.equal(full.syrups.length,2);assert.equal(full.syrups.reduce((sum,item)=>sum+item.volumeMl,0),40);
     let calls=0;store.subscribe(()=>calls++);
-    for(const [id,n] of [['syrup-hazelnut',5],['syrup-vanilla',20],['syrup-vanilla',7],['unknown',0],['syrup-vanilla',Infinity]])assert.equal(set(id,n),full);
-    assert.equal(calls,0);set('syrup-caramel',10);set('syrup-vanilla',20);
+    for(const [id,n] of [['syrup-vanilla',45],['syrup-vanilla',7],['unknown',0],['syrup-vanilla',Infinity]])assert.equal(set(id,n),full);
+    assert.equal(calls,0);
+    set('syrup-vanilla',40);
+    assert.deepEqual(store.getState().syrups,[{syrupId:'syrup-caramel',volumeMl:25},{syrupId:'syrup-vanilla',volumeMl:40}]);
+    set('syrup-caramel',10);set('syrup-vanilla',20);
     assert.equal(store.getState().syrups.length,2);
     set('syrup-vanilla',0);assert.deepEqual(store.getState().syrups,[{syrupId:'syrup-caramel',volumeMl:10}]);
 });

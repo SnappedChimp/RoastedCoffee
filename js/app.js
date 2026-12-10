@@ -488,7 +488,6 @@ function setupBlog() {
     ].forEach(([x, y]) => addHit(x, y, 149, 49, "Читати статтю", () => {
         window.location.href = "article.html";
     }));
-    addHit(127.5, 2229.5, 223, 49, "Підписатися на блог", () => openContactForm("Підписка на блог"));
     addHit(879.25, 2623.25, 134.5, 49.5, "Поставити запитання автору", () => openContactForm("Запитання про каву"));
 }
 

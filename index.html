@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<script src="js/theme-init.js"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Свіжо обсмажена кава з чесним характером. Знайдіть своє зерно та рецепт для дому.">
     <meta name="theme-color" content="#F5F0EB">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Смажена кава — кава для вашого повсякденного ритуалу</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/roasted_coffee_vector_logo.svg">
     <!-- Lab 10: Media libraries -->
 
     <link rel="stylesheet"
@@ -20,51 +22,34 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="(min-width: 701px)">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/images/hero-pour-over.jpg" fetchpriority="high" media="(max-width: 700px)">
     <style>
         html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
+<link rel="stylesheet" href="css/cart.css">
+<script type="module" src="js/cart/cart.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<script type="module" src="js/theme.js"></script>
 </head>
 <body class="min-h-screen overflow-x-hidden bg-[#F5F0EB] font-['Inter',sans-serif] text-[#25241F] antialiased">
-    <header class="sticky top-0 z-50 mx-auto w-full max-w-[1440px] px-0 pt-0 sm:top-4 sm:px-4">
-        <div class="mx-auto max-w-[1360px] rounded-b-[30px] bg-white shadow-sm sm:rounded-full">
-            <div class="flex min-h-20 items-center justify-between gap-3 px-5 py-3 sm:min-h-[88px] sm:px-8 lg:px-10">
-                <a class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full text-[#25241F] transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:gap-3" href="#home" aria-label="Смажена кава — головна">
-                    <img class="h-10 w-10 object-contain sm:h-12 sm:w-12" src="assets/images/roasted_coffee_vector_logo.svg" alt="">
-                    <span class="text-base font-bold sm:text-xl">Смажена кава</span>
-                </a>
-                <nav class="hidden items-center gap-4 text-[15px] font-medium text-[#25241F] xl:flex xl:gap-6" aria-label="Головна навігація">
+    <header data-cart-navbar class="site-navbar"><div class="site-navbar-inner" data-menu-anchor><div class="site-navbar-row"><a class="site-brand" href="#home" aria-label="Смажена кава — головна">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span class="site-brand-name">Смажена кава</span>
+                </a><nav class="site-navigation" aria-label="Головна навігація">
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#home" aria-current="page">Головна</a>
-                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#catalog">Каталог</a>
+                    <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="catalog.html">Каталог</a>
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#about">Про нас</a>
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#contacts">Контакти</a>
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#blog">Блог</a>
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#services">Послуги</a>
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#constructor">Конструктор</a>
                     <a class="inline-flex min-h-12 items-center transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#atmosphere">Атмосфера</a>
-                </nav>
-                <button class="hidden min-h-12 shrink-0 items-center justify-center rounded-full bg-[#324A2E] px-6 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner xl:inline-flex" type="button" data-open-registration>
-                    Створити профіль
-                </button>
-                <button id="menu-trigger" class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#324A2E] text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner xl:hidden" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
-                    <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
-                </button>
-            </div>
-            <nav id="mobile-menu" class="hidden border-t border-[#F5F0EB] px-5 pb-5 pt-4 sm:px-8 xl:hidden" aria-label="Мобільна навігація" aria-hidden="true">
-                <div class="mb-4 flex min-h-12 items-center justify-between">
-                    <a class="inline-flex min-h-12 items-center gap-2 font-semibold transition-colors duration-200 ease-out hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="#home">
-                        <img class="h-9 w-9 object-contain" src="assets/images/roasted_coffee_vector_logo.svg" alt="" loading="lazy">
-                        <span>Смажена кава</span>
-                    </a>
-                    <button id="menu-close" class="inline-flex h-12 w-12 items-center justify-center rounded-full text-[#25241F] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-white" type="button" aria-label="Закрити меню">
-                        <i data-lucide="x" class="h-5 w-5" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div class="grid gap-1">
+                </nav><div class="site-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Увімкнути тему Midnight Roast" aria-pressed="false"><span data-theme-icon aria-hidden="true"></span></button><button class="rc-cart-trigger" type="button" data-cart-open aria-label="Відкрити кошик" aria-haspopup="dialog" aria-controls="roastedcoffee-cart" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-cart-count hidden aria-hidden="true">0</span></button><button id="menu-trigger" class="site-menu-trigger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="mobile-menu-icon-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="mobile-menu-icon-cross" d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><nav id="mobile-menu" popover="manual" class="mobile-menu-dropdown" aria-label="Мобільна навігація">
+                <div class="mobile-menu-links">
                     <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#home" aria-current="page">Головна</a>
-                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#catalog">Каталог</a>
+                    <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="catalog.html">Каталог</a>
                     <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#about">Про нас</a>
                     <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#contacts">Контакти</a>
                     <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#blog">Блог</a>
@@ -72,22 +57,20 @@
                     <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#constructor">Конструктор</a>
                     <a class="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-[#6B6660] transition-colors duration-200 ease-out hover:bg-[#F5F0EB] hover:text-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#atmosphere">Атмосфера</a>
                 </div>
-                <a class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" href="#catalog">
+                <div class="mobile-menu-actions">
+                <a class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" href="#roastedcoffee-cart" data-cart-open>
                     <i data-lucide="shopping-bag" class="h-4 w-4" aria-hidden="true"></i>
-                    Додати в кошик
+                    Кошик · <span data-cart-count hidden aria-hidden="true">0</span>
                 </a>
-                <button class="mt-3 flex min-h-12 w-full items-center justify-center rounded-full border border-[#324A2E] px-5 text-sm font-semibold text-[#324A2E] transition-colors duration-200 hover:bg-[#324A2E] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2" type="button" data-open-registration>
-                    Створити профіль
-                </button>
-            </nav>
-        </div>
-    </header>
+                
+                            </div>
+            </nav></div></header>
 
     <main id="main-content" tabindex="-1">
         <section id="home" class="scroll-mt-28 mx-auto grid w-full max-w-[1360px] items-center gap-9 px-5 pb-14 pt-16 sm:px-10 sm:pb-20 sm:pt-20 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:pb-24 lg:pt-28">
             <div>
                 <p class="text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-[#6B6660] sm:text-[13px] sm:leading-6">Свіже обсмажування · ваш щоденний ритуал</p>
-                <h1 class="mt-5 max-w-2xl font-['Fraunces',serif] text-[42px] font-medium leading-[1.08] tracking-[-0.035em] text-[#25241F] sm:mt-6 sm:text-5xl lg:text-[64px]">Добрий ранок починається зі своєї кави.</h1>
+                <h1 class="mt-5 max-w-2xl font-['Fraunces',serif] text-[42px] font-medium leading-[1.08] tracking-[-0.035em] text-[#25241F] sm:mt-6 sm:text-5xl lg:text-[64px]">Добрий ранок починається зі своєї кави</h1>
                 <div class="hero-animation">
                 <div class="typed-line" aria-hidden="true">
                     <span id="typed-text">
@@ -129,43 +112,43 @@
                         <h2 class="mt-3 font-['Fraunces',serif] text-3xl font-medium leading-tight tracking-[-0.02em] text-[#25241F] sm:text-4xl">Кава, до якої хочеться повертатися</h2>
                         <p class="mt-3 max-w-xl text-base leading-7 text-[#6B6660] sm:text-lg">Знайомі смаки й свіже зерно для вашого щоденного ритуалу.</p>
                     </div>
-                    <a class="inline-flex min-h-12 items-center gap-2 rounded-full font-medium text-[#324A2E] transition-colors duration-200 ease-out hover:text-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F0EB]" href="#catalog">Увесь каталог <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+                    <a class="inline-flex min-h-12 items-center gap-2 rounded-full font-medium text-[#324A2E] transition-colors duration-200 ease-out hover:text-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F0EB]" href="catalog.html">Увесь каталог <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
                 </div>
                 <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    <article class="flex flex-col overflow-hidden rounded-2xl bg-white p-4 shadow-sm sm:p-5">
+                    <article class="landing-product-card flex flex-col overflow-hidden rounded-2xl p-4 shadow-sm sm:p-5">
                         <img class="aspect-[4/5] w-full rounded-xl bg-[#1C1714] object-cover" src="assets/images/blend-velvet.jpg" alt="Пакет темно обсмаженої кави «Оксамит» на темному тлі" loading="lazy">
                         <div class="flex flex-1 flex-col items-center px-1 pb-1 pt-5 text-center">
                             <p class="text-xs font-medium uppercase tracking-[0.12em] text-[#6B6660]">Бленд · шоколад · карамель</p>
                             <h3 class="mt-2 font-['Fraunces',serif] text-2xl font-semibold text-[#25241F]">Бленд «Оксамит»</h3>
                             <p class="mt-2 text-sm text-[#6B6660]">250 г · темне смаження</p>
                             <p class="mt-4 text-lg font-bold text-[#25241F]">390 грн</p>
-                            <button class="add-to-cart mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" type="button">
+                            <button data-cart-product="dark-roast" data-cart-variant="dark-roast-250" class="rc-landing-add mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" type="button">
                                 <i data-lucide="shopping-bag" class="h-4 w-4" aria-hidden="true"></i>
                                 <span>Додати в кошик</span>
                             </button>
                         </div>
                     </article>
-                    <article class="flex flex-col overflow-hidden rounded-2xl bg-white p-4 shadow-sm sm:p-5">
+                    <article class="landing-product-card flex flex-col overflow-hidden rounded-2xl p-4 shadow-sm sm:p-5">
                         <img class="aspect-[4/5] w-full rounded-xl bg-[#1C1714] object-cover" src="assets/images/blend-brazil.jpg" alt="Пакет бразильської кави «Тихий ранок» із нотами шоколаду та горіха" loading="lazy">
                         <div class="flex flex-1 flex-col items-center px-1 pb-1 pt-5 text-center">
                             <p class="text-xs font-medium uppercase tracking-[0.12em] text-[#6B6660]">Бразилія · шоколад · горіх</p>
                             <h3 class="mt-2 font-['Fraunces',serif] text-2xl font-semibold text-[#25241F]">«Тихий ранок»</h3>
                             <p class="mt-2 text-sm text-[#6B6660]">250 г · середнє смаження</p>
                             <p class="mt-4 text-lg font-bold text-[#25241F]">420 грн</p>
-                            <button class="add-to-cart mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" type="button">
+                            <button data-cart-product="quiet-morning" data-cart-variant="quiet-morning-250" class="rc-landing-add mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" type="button">
                                 <i data-lucide="shopping-bag" class="h-4 w-4" aria-hidden="true"></i>
                                 <span>Додати в кошик</span>
                             </button>
                         </div>
                     </article>
-                    <article class="flex flex-col overflow-hidden rounded-2xl bg-white p-4 shadow-sm sm:p-5">
+                    <article class="landing-product-card flex flex-col overflow-hidden rounded-2xl p-4 shadow-sm sm:p-5">
                         <img class="aspect-[4/5] w-full rounded-xl bg-[#1C1714] object-cover" src="assets/images/blend-ethiopia.jpg" alt="Пакет ефіопської кави «Квіткова» з яскравими квітковими нотами" loading="lazy">
                         <div class="flex flex-1 flex-col items-center px-1 pb-1 pt-5 text-center">
                             <p class="text-xs font-medium uppercase tracking-[0.12em] text-[#6B6660]">Ефіопія · ягоди · квіти</p>
                             <h3 class="mt-2 font-['Fraunces',serif] text-2xl font-semibold text-[#25241F]">«Квіткова»</h3>
                             <p class="mt-2 text-sm text-[#6B6660]">250 г · світле смаження</p>
                             <p class="mt-4 text-lg font-bold text-[#25241F]">480 грн</p>
-                            <button class="add-to-cart mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" type="button">
+                            <button data-cart-product="flower" data-cart-variant="flower-250" class="rc-landing-add mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#324A2E] px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#324A2E] active:bg-[#253923] active:shadow-inner" type="button">
                                 <i data-lucide="shopping-bag" class="h-4 w-4" aria-hidden="true"></i>
                                 <span>Додати в кошик</span>
                             </button>
@@ -232,31 +215,31 @@
                 <p class="mt-4 text-base leading-7 text-[#6B6660] sm:text-lg">Поради для щоденних кавових ритуалів — від вибору зерна до останнього ковтка.</p>
             </div>
             <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <article class="overflow-hidden rounded-2xl bg-white shadow-sm">
+                <article class="blog-card overflow-hidden rounded-2xl bg-white shadow-sm">
                     <img class="aspect-[4/3] w-full object-cover" src="assets/images/hero-pour-over.jpg" alt="Кава, заварена через пуровер" loading="lazy">
-                    <div class="p-5">
-                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6660]">Заварювання · 5 хв читання</p>
+                    <div class="blog-card-body p-5">
+                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6660]">Заварювання · 2 хв читання</p>
                         <h3 class="mt-2 font-['Fraunces',serif] text-2xl font-semibold leading-tight">Пуровер удома: простий рецепт чистого смаку</h3>
                         <p class="mt-3 text-sm leading-6 text-[#6B6660]">Кілька зрозумілих кроків, щоб розкрити зерно у вашій ранковій чашці.</p>
-                        <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#324A2E] hover:underline" href="#recipe">Читати рецепт <span class="sr-only">про пуровер</span></a>
+                        <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#324A2E] hover:underline" href="article.html?id=pour-over">Читати рецепт <span class="sr-only">про пуровер</span></a>
                     </div>
                 </article>
-                <article class="overflow-hidden rounded-2xl bg-white shadow-sm">
+                <article class="blog-card overflow-hidden rounded-2xl bg-white shadow-sm">
                     <img class="aspect-[4/3] w-full object-cover" src="assets/images/blend-velvet.jpg" alt="Обсмажене кавове зерно" loading="lazy">
-                    <div class="p-5">
-                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6660]">Зерно · 4 хв читання</p>
+                    <div class="blog-card-body p-5">
+                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6660]">Зерно · 2 хв читання</p>
                         <h3 class="mt-2 font-['Fraunces',serif] text-2xl font-semibold leading-tight">Як читати смакові ноти на пакеті</h3>
                         <p class="mt-3 text-sm leading-6 text-[#6B6660]">Пояснюємо, як опис зерна підказує, чого чекати від чашки.</p>
-                        <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#324A2E] hover:underline" href="#about">Дізнатися про наше зерно <span class="sr-only">та його походження</span></a>
+                        <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#324A2E] hover:underline" href="article.html?id=flavor-notes">Дізнатися про наше зерно <span class="sr-only">та його походження</span></a>
                     </div>
                 </article>
-                <article class="overflow-hidden rounded-2xl bg-white shadow-sm">
+                <article class="blog-card overflow-hidden rounded-2xl bg-white shadow-sm">
                     <img class="aspect-[4/3] w-full object-cover" src="assets/images/blend-brazil.jpg" alt="Кава для приготування у гейзерній кавоварці" loading="lazy">
-                    <div class="p-5">
-                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6660]">Рецепти · 6 хв читання</p>
+                    <div class="blog-card-body p-5">
+                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6660]">Рецепти · 2 хв читання</p>
                         <h3 class="mt-2 font-['Fraunces',serif] text-2xl font-semibold leading-tight">Гейзерна кавоварка без гіркоти</h3>
                         <p class="mt-3 text-sm leading-6 text-[#6B6660]">Невеликі зміни, що допоможуть отримати м’яку й збалансовану каву.</p>
-                        <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#324A2E] hover:underline" href="#recipe">Перейти до поради <span class="sr-only">із заварювання</span></a>
+                        <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#324A2E] hover:underline" href="article.html?id=moka-pot">Перейти до поради <span class="sr-only">із заварювання</span></a>
                     </div>
                 </article>
             </div>
@@ -271,13 +254,12 @@
             <div class="mx-auto grid max-w-[1360px] gap-8 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-24">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B6660]">Конструктор кави</p>
-                    <h2 class="mt-3 font-['Fraunces',serif] text-3xl font-medium leading-tight sm:text-4xl">Ваша кава. Ваш характер.</h2>
+                    <h2 class="mt-3 font-['Fraunces',serif] text-3xl font-medium leading-tight sm:text-4xl">Ваша кава. Ваш характер</h2>
                     <p class="mt-4 text-base leading-7 text-[#6B6660]">Простір для персоналізації кавових напоїв: від улюбленого капучино до власного бленду зерен.</p>
                 </div>
                 <div class="rounded-2xl bg-white p-6 sm:p-8">
                     <h3 class="font-['Fraunces',serif] text-2xl font-semibold">Знайдіть своє поєднання</h3>
                     <p class="mt-3 text-sm leading-6 text-[#6B6660]">Classic — знайомі напої та інгредієнти. Specialty — вибір зерен, обсмажування й власних блендів.</p>
-                    <p class="mt-3 text-sm leading-6 text-[#6B6660]">Зараз доступний огляд інтерфейсу. Налаштування рецептур і розрахунки з’являться на наступних етапах.</p>
                     <a class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#324A2E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2" href="constructor.html">Створити свою каву</a>
                 </div>
             </div>
@@ -347,9 +329,7 @@
                         &#8594;
                     </button>
                 </div>
-                <p class="reviews-note">
-                    Демонстраційні відгуки
-                </p>
+                
             </div>
         </section>
 
@@ -380,7 +360,7 @@
             </div>
             <div class="lg:col-span-2">
                 <h3 class="font-['Fraunces',serif] text-2xl font-semibold">Завітайте до нас</h3>
-                <p class="mt-2 text-sm leading-6 text-[#6B6660]">Точну адресу кав’ярні ще не вказано. Коли додасте її, оновіть запит у посиланні Google Maps, щоб показати правильне розташування.</p>
+                <p class="mt-2 text-sm leading-6 text-[#6B6660]">Адреса магазину уточнюється.</p>
                 <div class="mt-4 aspect-video w-full overflow-hidden rounded-2xl border border-[#E8E2DB] bg-[#EFEAE3] shadow-sm">
                     <iframe
                         class="h-full w-full"
@@ -495,21 +475,6 @@
     </main>
 
     <footer>
-        <section class="bg-[#EFEAE3] text-[#6B625A]" aria-labelledby="newsletter-title">
-            <div class="mx-auto grid max-w-[1440px] gap-8 px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-16 lg:px-20">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.12em]">Листи без поспіху</p>
-                    <h2 id="newsletter-title" class="mt-4 font-['Fraunces',serif] text-3xl font-semibold leading-tight text-[#292724] sm:text-4xl">Трохи кави у вашій пошті</h2>
-                    <p class="mt-4 text-base font-medium leading-7">Нові лоти, перевірені рецепти й одна добра порада. Двічі на місяць, без зайвого шуму.</p>
-                </div>
-                <form action="mailto:hello@smazhena.example" method="post" enctype="text/plain">
-                    <label class="block text-sm font-semibold text-[#292724]" for="newsletter-email">Електронна пошта</label>
-                    <input id="newsletter-email" name="Електронна пошта" class="mt-3 h-12 w-full rounded-2xl bg-[#FFFCF8] px-4 text-sm text-[#292724] placeholder:text-[#756C64] focus:outline-none focus:ring-2 focus:ring-[#324A2E]" type="email" autocomplete="email" placeholder="Ваша електронна пошта" required>
-                    <button class="mt-4 inline-flex min-h-14 min-w-[157px] items-center justify-center rounded-full bg-[#324A2E] px-8 text-sm font-semibold text-white transition-colors hover:bg-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EFEAE3]" type="submit">Підписатися</button>
-                    <p class="mt-4 max-w-md text-xs font-medium leading-5">Підписуючись, ви погоджуєтеся з політикою конфіденційності. Відписатися можна будь-коли.</p>
-                </form>
-            </div>
-        </section>
         <div class="bg-[#222222] text-white">
             <div class="mx-auto max-w-[1440px] px-5 py-12 sm:px-10 sm:py-14 lg:px-20">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -518,7 +483,7 @@
                 </div>
                 <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-[1fr_400px]">
                     <nav class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium" aria-label="Навігація у підвалі">
-                        <a class="inline-flex min-h-12 items-center hover:underline" href="#catalog">Каталог</a>
+                        <a class="inline-flex min-h-12 items-center hover:underline" href="catalog.html">Каталог</a>
                         <a class="inline-flex min-h-12 items-center hover:underline" href="#about">Про нас</a>
                         <a class="inline-flex min-h-12 items-center hover:underline" href="#services">Послуги</a>
                         <a class="inline-flex min-h-12 items-center hover:underline" href="#blog">Блог</a>
@@ -531,18 +496,18 @@
                         <a class="block hover:underline" href="tel:+380440000000">+380 (44) 000-00-00</a>
                         <p>Пн–пт · 09:00–18:00</p>
                         <p><a class="hover:underline" href="https://www.instagram.com/">Інстаграм</a> · <a class="hover:underline" href="https://t.me/">Телеграм</a></p>
-                        <p>Контактні дані · Приклад</p>
+                        
                     </div>
                 </div>
                 <div class="mt-8 grid gap-4 border-t border-white/15 pt-6 text-sm leading-6 text-white/75 sm:grid-cols-3">
                     <p id="privacy"><span class="font-semibold text-white">Конфіденційність.</span> Використовуємо ваші дані лише для відповіді на запит. <a class="underline underline-offset-2 hover:no-underline" href="mailto:hello@smazhena.example">Запитати нас</a>.</p>
-                    <p id="delivery"><span class="font-semibold text-white">Оплата й доставка.</span> Деталі замовлення та доставки узгоджуємо під час оформлення.</p>
+                    <p id="delivery"><span class="font-semibold text-white">Оплата й отримання</span> Самовивіз із магазину. Оплата при отриманні.</p>
                     <p id="returns"><span class="font-semibold text-white">Повернення.</span> Напишіть нам щодо повернення чи обміну — допоможемо розібратися.</p>
                 </div>
                 <div class="mt-10 flex flex-col gap-6 border-t border-white/15 pt-5 text-sm font-medium sm:flex-row sm:items-center sm:justify-between">
                     <nav class="flex flex-wrap gap-x-6 gap-y-3" aria-label="Юридична інформація">
                         <a class="underline underline-offset-2 hover:no-underline" href="#privacy">Конфіденційність</a>
-                        <a class="underline underline-offset-2 hover:no-underline" href="#delivery">Оплата й доставка</a>
+                        <a class="underline underline-offset-2 hover:no-underline" href="#delivery">Оплата й отримання</a>
                         <a class="underline underline-offset-2 hover:no-underline" href="#returns">Повернення</a>
                     </nav>
                     <p>© 2026 Смажена кава</p>
@@ -551,57 +516,7 @@
         </div>
     </footer>
 
-    <dialog id="registration-dialog" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-[28px] border border-[#B69370]/30 bg-[#FFFCF8] p-0 text-[#25241F] shadow-2xl backdrop:bg-[#25241F]/55 backdrop:backdrop-blur-sm" aria-labelledby="registration-title" aria-describedby="registration-description">
-        <div class="p-5 sm:p-7">
-            <div class="flex items-start justify-between gap-4">
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B6660]">Смажена кава</p>
-                    <h2 id="registration-title" class="mt-2 font-['Fraunces',serif] text-3xl font-semibold leading-tight tracking-[-0.02em]">Створіть профіль</h2>
-                </div>
-                <button class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#25241F] transition-colors duration-200 hover:bg-[#F5F0EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2" type="button" data-close-registration aria-label="Закрити вікно реєстрації">
-                    <i data-lucide="x" class="h-5 w-5" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <p id="registration-description" class="mt-4 text-base leading-7 text-[#6B6660]">
-                Збережемо ваші улюблені сорти та зробимо наступне замовлення швидшим.
-            </p>
-
-            <form id="registration-form" class="mt-6 grid gap-4" novalidate>
-                <div>
-                    <label class="mb-2 block text-sm font-semibold" for="registration-name">Ім’я</label>
-                    <input id="registration-name" class="min-h-12 w-full rounded-xl border border-[#B69370]/30 bg-white px-4 text-base outline-none transition-all duration-200 hover:border-[#B69370] focus:border-[#324A2E] focus:ring-2 focus:ring-[#324A2E]/25 focus-visible:ring-2 focus-visible:ring-[#324A2E]/35 invalid:border-red-600 invalid:bg-red-50" name="name" type="text" autocomplete="name" minlength="2" required>
-                </div>
-
-                <div>
-                    <label class="mb-2 block text-sm font-semibold" for="registration-email">Email</label>
-                    <input id="registration-email" class="min-h-12 w-full rounded-xl border border-[#B69370]/30 bg-white px-4 text-base outline-none transition-all duration-200 hover:border-[#B69370] focus:border-[#324A2E] focus:ring-2 focus:ring-[#324A2E]/25 focus-visible:ring-2 focus-visible:ring-[#324A2E]/35 invalid:border-red-600 invalid:bg-red-50" name="email" type="email" autocomplete="email" required>
-                </div>
-
-                <div>
-                    <label class="mb-2 block text-sm font-semibold" for="registration-password">Пароль</label>
-                    <input id="registration-password" class="min-h-12 w-full rounded-xl border border-[#B69370]/30 bg-white px-4 text-base outline-none transition-all duration-200 hover:border-[#B69370] focus:border-[#324A2E] focus:ring-2 focus:ring-[#324A2E]/25 focus-visible:ring-2 focus-visible:ring-[#324A2E]/35 invalid:border-red-600 invalid:bg-red-50" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
-                    <p id="password-hint" class="mt-2 text-sm leading-5 text-[#6B6660]">Мінімум 8 символів.</p>
-                </div>
-
-                <div>
-                    <label class="mb-2 block text-sm font-semibold" for="registration-password-confirmation">Повторіть пароль</label>
-                    <input id="registration-password-confirmation" class="min-h-12 w-full rounded-xl border border-[#B69370]/30 bg-white px-4 text-base outline-none transition-all duration-200 hover:border-[#B69370] focus:border-[#324A2E] focus:ring-2 focus:ring-[#324A2E]/25 focus-visible:ring-2 focus-visible:ring-[#324A2E]/35 invalid:border-red-600 invalid:bg-red-50" name="password-confirmation" type="password" autocomplete="new-password" required>
-                </div>
-
-                <label class="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#6B6660]" for="registration-agreement">
-                    <input id="registration-agreement" class="mt-0.5 h-5 w-5 shrink-0 accent-[#324A2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2" name="agreement" type="checkbox" required>
-                    <span>Я погоджуюся з <a class="font-semibold text-[#324A2E] underline decoration-[#B69370] underline-offset-4 transition-colors hover:text-[#3F5C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E]" href="#privacy">політикою конфіденційності</a>.</span>
-                </label>
-
-                <p id="registration-status" class="min-h-5 text-sm font-medium" role="status" aria-live="polite"></p>
-
-                <button class="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#324A2E] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 ease-out hover:bg-[#3F5C3A] hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#324A2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFCF8] active:bg-[#253923] active:shadow-inner" type="submit">
-                    Зареєструватися
-                </button>
-            </form>
-        </div>
-    </dialog>
+    
 
     <dialog id="feedback-dialog" class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[38rem] overflow-y-auto rounded-[28px] border border-[#B69370]/30 bg-[#FFFCF8] p-0 text-[#25241F] shadow-2xl backdrop:bg-[#25241F]/50 backdrop:backdrop-blur-sm" aria-labelledby="feedback-dialog-title" aria-describedby="feedback-dialog-description" aria-modal="true" role="dialog">
         <div class="p-5 sm:p-6">
@@ -693,7 +608,7 @@
                     <path d="m20 33 8 8 16-18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
                 <h2 id="feedback-success-title" class="mt-6 font-['Fraunces',serif] text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl" tabindex="-1">
-                    Дякуємо за звернення!
+                    Дякуємо за звернення
                 </h2>
                 <p id="feedback-success-description" class="mx-auto mt-4 max-w-lg text-base leading-7 text-[#6B6660]">
                     Форму успішно перевірено. Усі дані заповнені коректно.
@@ -710,7 +625,7 @@
         </div>
     </dialog>
 
-    <script src="js/registration-modal.js" defer></script>
+    <script type="module" src="js/landing-menu.mjs"></script>
     <script src="js/feedback-validation.js" defer></script>
     <script src="js/feedback-modal.js?v=20261127-escape" defer></script>
     <!-- Lab 10: JavaScript libraries -->
@@ -738,14 +653,6 @@
         }
 
         window.addEventListener("load", () => {
-            if (window.matchMedia("(max-width: 700px)").matches) {
-                scheduleWhenIdle(() => {
-                    const fonts = document.createElement("link");
-                    fonts.rel = "stylesheet";
-                    fonts.href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap";
-                    document.head.append(fonts);
-                });
-            }
 
             scheduleWhenIdle(() => {
                 const icons = document.createElement("script");
@@ -756,70 +663,6 @@
                 document.head.append(icons);
             });
         }, { once: true });
-
-        const menuTrigger = document.getElementById("menu-trigger");
-        const menuClose = document.getElementById("menu-close");
-        const mobileMenu = document.getElementById("mobile-menu");
-
-        function setMenuOpen(open) {
-            mobileMenu.classList.toggle("hidden", !open);
-            mobileMenu.setAttribute("aria-hidden", String(!open));
-            menuTrigger.setAttribute("aria-expanded", String(open));
-            menuTrigger.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
-            if (open) {
-                menuClose.focus();
-            } else {
-                menuTrigger.focus();
-            }
-        }
-
-        menuTrigger.addEventListener("click", () => {
-            setMenuOpen(menuTrigger.getAttribute("aria-expanded") !== "true");
-        });
-        menuClose.addEventListener("click", () => setMenuOpen(false));
-        mobileMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
-            link.addEventListener("click", () => {
-                mobileMenu.classList.add("hidden");
-                mobileMenu.setAttribute("aria-hidden", "true");
-                menuTrigger.setAttribute("aria-expanded", "false");
-                menuTrigger.setAttribute("aria-label", "Відкрити меню");
-                menuTrigger.focus();
-            });
-        });
-        document.addEventListener("keydown", (event) => {
-            if (mobileMenu.classList.contains("hidden") || window.matchMedia("(min-width: 1280px)").matches) return;
-            if (event.key === "Escape") {
-                event.preventDefault();
-                setMenuOpen(false);
-                return;
-            }
-            if (event.key !== "Tab") return;
-            const focusable = Array.from(mobileMenu.querySelectorAll('a[href], button:not([disabled])'));
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
-        });
-
-        const cartStatus = document.getElementById("cart-status");
-        document.querySelectorAll(".add-to-cart").forEach((button) => {
-            button.addEventListener("click", () => {
-                const text = button.querySelector("span");
-                if (button.disabled) return;
-                button.disabled = true;
-                text.textContent = "Додано до кошика";
-                cartStatus.textContent = "Каву додано до кошика.";
-                window.setTimeout(() => {
-                    text.textContent = "Додати в кошик";
-                    button.disabled = false;
-                }, 1600);
-            });
-        });
 
     </script>
 </body>
