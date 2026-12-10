@@ -11,7 +11,9 @@ test('UI integration with the centralized Store', async (t) => {
     const html = await readFile(new URL('../../constructor.html', import.meta.url), 'utf8');
     const fixture = createDOM(html);
     const { document, window, root, media } = fixture;
-    globalThis.document = document; globalThis.window = window;
+    const previousGlobals = new Map(['document', 'window', 'location', 'history']
+        .map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+    Object.assign(globalThis, { document, window, location: fixture.location, history: fixture.history });
     try {
         await import('../../js/constructor/main.js'); fixture.flush();
         const select = (id) => root.querySelector(`#${id}`);
@@ -30,7 +32,7 @@ test('UI integration with the centralized Store', async (t) => {
             assert.equal(select('signature-blend').value, catalog.defaultBlendId);
             assert.equal(select('blend-share').value, '70');
             assert.equal(select('blend-roast').value, 'brazil-medium');
-            assert.equal(root.querySelector('[data-extra-options]').children.length, 2);
+            assert.equal(root.querySelector('[data-extra-options]').children.length, 1);
             assert(root.querySelectorAll('[name="bean-kind"]')[1].checked);
             assert(root.querySelectorAll('[name="cup-mode"]')[0].checked);
             for (const id of ['recipe-choice', 'milk-kind', 'milk-volume', 'water-volume', 'drink-temperature']) {
@@ -126,7 +128,8 @@ test('UI integration with the centralized Store', async (t) => {
             assert.equal(select('recipe-name').textContent, 'Власний рецепт');
             assert.equal(select('recipe-choice').value, '');
             assert.equal(select('shot-count').textContent, '0');
-            assert(!select('coffee-required').hidden); assert(!select('empty-ingredients').hidden);
+            assert(select('coffee-required').hidden); assert(!select('empty-ingredients').hidden);
+            assert(select('validation-errors').children.some(item => /порцію еспресо/.test(item.textContent)));
             assert.equal(select('shots-minus').attrs['aria-disabled'], 'true');
             select('shots-minus').emit('click'); assert.equal(select('shot-count').textContent, '0');
             const plus = select('shots-plus'); plus.focus();
@@ -165,9 +168,12 @@ test('UI integration with the centralized Store', async (t) => {
         });
         await t.test('extras, temperature and manual/auto cup update only text and control state', () => {
             const extras=root.querySelectorAll('[data-extra-id]');
-            extras[0].checked=true;extras[0].emit('change');extras[1].checked=true;extras[1].emit('change');
-            assert.match(ingredientText(), /Кориця/);assert.match(ingredientText(), /Какао/);
+            assert.equal(extras.length, 1);
+            extras[0].checked=true;extras[0].emit('change');
+            assert.match(ingredientText(), /Кориця/);
+            assert.equal(select('summary-extras').textContent, 'Сиропи: 20 мл · добавок: 1');
             extras[0].checked=false;extras[0].emit('change');assert(!ingredientText().includes('Кориця'));
+            assert.equal(select('summary-extras').textContent, 'Сиропи: 20 мл · добавок: 0');
             const before=ingredientText(); change('drink-temperature','iced');
             assert.equal(select('summary-temperature').textContent,'З льодом');assert.equal(ingredientText(),before);
             const cups=root.querySelectorAll('[name="cup-mode"]');cups[1].checked=true;cups[1].emit('change');
@@ -240,7 +246,8 @@ test('UI integration with the centralized Store', async (t) => {
             assert(select('sensory-values').hidden);
             assert.match(select('sensory-empty').textContent,/Додайте кавову основу/);
             change('water-volume',300,'input');change('milk-volume',300,'input');
-            assert.match(select('preview-caption').textContent,/лише для масштабу/);
+            assert(select('preview-caption').hidden);
+            assert.equal(select('preview-caption').textContent, '');
             assert.equal(select('total-price').textContent,'— ₴');
             assert.equal(select('blend-share'),slider);
             change('recipe-choice','recipe-cappuccino');
@@ -318,7 +325,7 @@ test('UI integration with the centralized Store', async (t) => {
             assert.match(select('blend-composition').textContent,/12.60 г/);
             assert.match(select('blend-mass').textContent,/18.00 г/);
             assert(select('blocking-errors').hidden);
-            assert.match(select('validation-status').textContent,/коректна/);
+            assert.match(select('validation-status').textContent,/готовий до замовлення/);
             kinds[2].checked=true;kinds[2].emit('change');
             change('blend-share',10,'input');
             assert.equal(select('blend-segment-first').style.values.width,'10%');
@@ -345,6 +352,7 @@ test('UI integration with the centralized Store', async (t) => {
                 change('milk-volume',250,'input');change('water-volume',100,'input');
                 change('amount-syrup-vanilla',20,'input');change('drink-temperature','iced');
                 const extra=root.querySelectorAll('[data-extra-id]')[0];extra.checked=true;extra.emit('change');
+                assert.equal(select('summary-extras').textContent, 'Сиропи: 20 мл · добавок: 1');
                 const manual=root.querySelectorAll('[name="cup-mode"]')[1];manual.checked=true;manual.emit('change');
                 change('cup-size','cup-l');
                 const opened=root.querySelectorAll('[data-accordion]').map(trigger=>trigger.getAttribute('aria-expanded'));
@@ -354,7 +362,8 @@ test('UI integration with the centralized Store', async (t) => {
                 assert.equal(select('shot-count').textContent,scratch?'0':'1');
                 assert.equal(select('milk-volume').value,scratch?'0':'125');
                 assert.equal(select('water-volume').value,'0');assert.equal(select('amount-syrup-vanilla').value,'0');
-                assert(!extra.checked);assert.equal(select('drink-temperature').value,'hot');
+                assert(!extra.checked);assert.equal(select('summary-extras').textContent, 'Сиропи: 0 мл · добавок: 0');
+                assert.equal(select('drink-temperature').value,'hot');
                 assert.equal(select('cup-size').value,'');assert(modeInput.checked);
                 assert.equal(select('blend-share').value,blend);
                 assert.equal(select('total-price').textContent,original.price);
@@ -386,6 +395,9 @@ test('UI integration with the centralized Store', async (t) => {
             assert.equal(root.querySelectorAll('.constructor-action').length, 1);
         });
     } finally {
-        delete globalThis.document; delete globalThis.window;
+        for (const [key, descriptor] of previousGlobals) {
+            if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+            else delete globalThis[key];
+        }
     }
 });

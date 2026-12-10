@@ -50,14 +50,14 @@ test('all tariffs are integer kopecks with explicit units and demo flags', () =>
         Object.values(value).forEach(inspect);
     }
     inspect(catalog);
-    assert.equal(count, 25);
+    assert.equal(count, 24);
     assert(catalog.metadata.demonstration && catalog.ranges.demonstration);
 });
 
 test('required ingredient catalog, sizes and temperature modes exist', () => {
     assert.equal(catalog.milks.length, 5);
     assert.equal(catalog.syrups.length, 4);
-    assert.equal(catalog.extras.length, 2);
+    assert.equal(catalog.extras.length, 1);
     assert.deepEqual(catalog.temperatures.map((item) => item.id), ['hot', 'iced']);
     assert.deepEqual(catalog.cups.map((item) => item.capacityMl), [200, 300, 400]);
     assert.equal(catalog.coffeeBases[0].volumeMlPerShot, 30);

@@ -34,12 +34,13 @@ test('identity is derived, reversible and unaffected by mode/specialty/cup', () 
     assert.equal(getRecipeStatus(state), 'original');
 });
 
-test('semantic comparison ignores order of active syrups and extras, and zero entries', () => {
+test('semantic comparison ignores syrup order and zero-quantity ingredient entries', () => {
     const a = createInitialState();
     a.syrups = [{ syrupId:'syrup-vanilla',volumeMl:5 }, { syrupId:'syrup-caramel',volumeMl:10 }];
-    a.extras = [{ extraId:'extra-cinnamon',amountG:1 }, { extraId:'extra-cocoa',amountG:2 }];
+    a.extras = [{ extraId:'extra-cinnamon',amountG:1 }];
     const b = structuredClone(a); b.syrups.reverse(); b.extras.reverse();
     b.syrups.push({ syrupId:'syrup-hazelnut',volumeMl:0 });
+    b.extras.push({ extraId:'extra-cinnamon',amountG:0 });
     assert(sameRecipeParameters(a,b));
     b.syrups[0].volumeMl += 5; assert(!sameRecipeParameters(a,b));
 });
@@ -64,7 +65,7 @@ for (const recipeId of ['recipe-latte', null]) test(`PD-022 reset ${recipeId ?? 
     store.dispatch({type:'SET_MILK_TYPE',typeId:'milk-oat'});
     store.dispatch({type:'SET_WATER_VOLUME',volumeMl:40});
     store.dispatch({type:'SET_SYRUP_VOLUME',syrupId:'syrup-vanilla',volumeMl:10});
-    store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cocoa',enabled:true});
+    store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cinnamon',enabled:true});
     store.dispatch({type:'SET_TEMPERATURE',temperature:'iced'});
     store.dispatch({type:'SET_CUP_MODE',selectionMode:'manual'});
     store.dispatch({type:'SET_MANUAL_CUP',sizeId:'cup-l'});
@@ -118,10 +119,10 @@ test('extras are one catalog-defined standard portion and idempotent checkbox ac
         store.dispatch({type:'TOGGLE_EXTRA',extraId:extra.id,enabled:true});
         assert.equal(store.getState().extras.find(item=>item.extraId===extra.id).amountG,extra.standardPortionG);
     }
-    const selected=store.getState();assert.equal(store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cocoa',enabled:true}),selected);
+    const selected=store.getState();assert.equal(store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cinnamon',enabled:true}),selected);
     assert.equal(store.dispatch({type:'TOGGLE_EXTRA',extraId:'unknown',enabled:true}),selected);
-    assert.equal(store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cocoa',enabled:'true'}),selected);
-    store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cocoa',enabled:false});assert.equal(store.getState().extras.length,1);
+    assert.equal(store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cinnamon',enabled:'true'}),selected);
+    store.dispatch({type:'TOGGLE_EXTRA',extraId:'extra-cinnamon',enabled:false});assert.equal(store.getState().extras.length,0);
 });
 
 test('temperature and manual cup transitions never change ingredients',()=>{
