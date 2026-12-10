@@ -188,3 +188,36 @@ html[data-theme="dark"]{--site-product-surface:#1C1E19;--site-product-border:#41
 .landing-product-card{background:var(--site-product-surface)}
 html[data-theme="dark"] #catalog{background-color:var(--site-surface)}
 html[data-theme="dark"] :is(.landing-product-card,.catalog-page .catalog-card){background:var(--site-product-surface);border:1px solid var(--site-product-border);box-shadow:none}
+
+html[data-theme="dark"] #atmosphere figure + .gallery-container { margin-top: clamp(32px, 5vw, 64px); }
+
+/* Contact and checkout fields intentionally share dimensions, colors and states. */
+:root{--contact-field-border:#806044;--contact-field-hover:#4A3627;--contact-error:#B91C1C;--contact-error-surface:#FEF2F2;--contact-success:#3F5C3A;--contact-success-surface:#F4F8F1}
+html[data-theme="dark"]{--contact-field-border:#41463B;--contact-field-hover:#D2B28D;--contact-error:var(--site-error);--contact-error-surface:var(--site-surface);--contact-success:var(--site-primary);--contact-success-surface:var(--site-surface)}
+:is(#checkout-form,#feedback-dialog-form) :is(input:not([type=checkbox]):not([type=hidden]),select,textarea){box-sizing:border-box;min-height:48px;width:100%;min-width:0;padding:10px 16px;border:1px solid var(--contact-field-border);border-radius:12px;background:var(--site-surface);color:var(--site-text);font:400 16px/1.5 var(--font-body);transition:background-color 180ms,border-color 180ms,box-shadow 180ms}
+:is(#checkout-form,#feedback-dialog-form) textarea{min-height:96px;padding-block:12px;resize:vertical}
+:is(#checkout-phone-control,#feedback-phone-control){display:flex;min-height:48px;overflow:hidden;border:1px solid var(--contact-field-border);border-radius:12px;background:var(--site-surface);transition:border-color 180ms,box-shadow 180ms}
+:is(#checkout-phone-control,#feedback-phone-control)>span{display:flex;align-items:center;flex:none;padding:0 16px;border-right:1px solid var(--site-border);background:var(--site-bg);color:var(--site-accent);font:600 16px/1.5 var(--font-body)}
+:is(#checkout-form,#feedback-dialog-form) :is(#phone,#feedback-phone-digits){flex:1;width:0;border:0;border-radius:0;background:transparent;min-height:46px;outline:none;box-shadow:none}
+:is(#checkout-form,#feedback-dialog-form) :is(input:not([type=checkbox]):not([type=hidden]),select,textarea):hover,:is(#checkout-phone-control,#feedback-phone-control):hover{border-color:var(--contact-field-hover)}
+:is(#checkout-form,#feedback-dialog-form) :is(input,select,textarea):focus-visible,:is(#checkout-phone-control,#feedback-phone-control):focus-within{outline:2px solid var(--site-primary);outline-offset:2px;border-color:var(--site-primary)}
+:is(#checkout-form,#feedback-dialog-form) :is(#phone,#feedback-phone-digits):focus-visible{outline:none}
+:is(#checkout-form,#feedback-dialog-form) [data-state="error"]{border-color:var(--contact-error);background:var(--contact-error-surface)}
+:is(#checkout-form,#feedback-dialog-form) [data-state="success"]{border-color:var(--contact-success);background:var(--contact-success-surface)}
+#checkout-form .checkout-field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;min-width:0}
+#checkout-form .checkout-field>label{font-size:14px;font-weight:600;line-height:20px}
+#checkout-form :is(.checkout-field-hint,.checkout-error){margin:0;font-size:14px;line-height:20px;font-weight:400}
+#checkout-form :is(.checkout-field-hint,.checkout-optional){color:var(--site-muted)}
+#checkout-form .checkout-optional{font-weight:400}
+#checkout-form .checkout-error{color:var(--contact-error);font-weight:500}
+#checkout-form #comment-count{text-align:right}
+#checkout-form #checkout-submit{min-height:56px;padding:12px 24px;font-size:14px;font-weight:600;border-radius:999px}
+#checkout-form #checkout-form-status{font-size:14px;line-height:20px;margin-bottom:12px}
+#checkout-form #checkout-form-status:empty{display:none}
+@media(max-width:639px){#checkout-form .checkout-fields-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){:is(#checkout-form,#feedback-dialog-form) :is(input,select,textarea),#checkout-phone-control,#feedback-phone-control{transition:none}}
+
+.checkout-page #checkout-form{background:var(--color-coffee-surface);border:1px solid color-mix(in srgb,var(--site-accent) 30%,transparent);border-radius:28px;padding:24px}
+#checkout-form .checkout-fields-grid{gap:0 20px}
+@media(min-width:640px){.checkout-page #checkout-form{padding:32px}}
+#checkout-form #checkout-submit:not(:disabled):hover{text-decoration:underline;text-underline-offset:4px}

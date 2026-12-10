@@ -77,7 +77,47 @@
         return "";
     };
 
+    // Shared input behavior for the contact dialog and checkout.
+    const bindContactInput = (field, kind, onChange) => {
+        const write = (value, caret) => {
+            field.value = value;
+            // Email inputs do not support selection APIs.
+            if (field.type !== 'email' && caret !== null) field.setSelectionRange(caret, caret);
+        };
+        field.addEventListener('input', () => {
+            if (kind === 'name' || kind === 'email') {
+                const normalize = kind === 'name' ? normalizeNameInput : value => value.replace(/\s/gu, '').slice(0, 254);
+                const caret = field.selectionStart;
+                const before = field.value;
+                const value = normalize(before);
+                if (value !== before) write(value, caret === null ? null : normalize(before.slice(0, caret)).length);
+            } else if (kind === 'phone') {
+                const raw = field.value;
+                const caret = field.selectionStart ?? raw.length;
+                const full = raw.match(/^\+380(\d{0,9})$/);
+                const digits = (full ? full[1] : raw.replace(/\D/g, '')).slice(0, 9);
+                const position = full ? Math.max(0, caret - 4) : raw.slice(0, caret).replace(/\D/g, '').slice(0, 9).length;
+                write(digits, Math.min(position, digits.length));
+            }
+            onChange();
+        });
+        if (kind === 'phone') field.addEventListener('paste', event => {
+            event.preventDefault();
+            const pasted = event.clipboardData?.getData('text') || '';
+            const normalized = normalizePhonePaste(pasted);
+            if (normalized) {
+                const full = /^\+380\d{9}$/.test(pasted.trim()) || /^0\d{9}$/.test(pasted.trim());
+                const start = field.selectionStart ?? field.value.length;
+                const end = field.selectionEnd ?? start;
+                const digits = (full ? normalized : field.value.slice(0, start) + normalized + field.value.slice(end)).slice(0, 9);
+                write(digits, full ? digits.length : Math.min(start + normalized.length, digits.length));
+            }
+            onChange();
+        });
+    };
+
     const api = {
+        bindContactInput,
         NAME_REGEX,
         EMAIL_REGEX,
         PHONE_FULL_REGEX,

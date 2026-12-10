@@ -75,7 +75,6 @@ export const catalog = deepFreeze({
     ],
     extras: [
         { id: 'extra-cinnamon', label: 'Кориця', standardPortionG: 1, available: true, tariff: tariff(200, 'gram') },
-        { id: 'extra-cocoa', label: 'Какао', standardPortionG: 2, available: true, tariff: tariff(250, 'gram') },
     ],
     temperatures: [{ id: 'hot', label: 'Гаряча' }, { id: 'iced', label: 'З льодом' }],
     cups: [

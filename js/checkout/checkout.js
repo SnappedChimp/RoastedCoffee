@@ -1,6 +1,6 @@
 import { trashIcon } from '../cart/icons.js';
 import { getCartStore } from '../cart/runtime.js';
-import { validateField, bindPhoneMask } from './validation.js';
+import { validateField, bindContactInput } from './validation.js';
 import { bindMobileMenu } from '../mobile-menu.mjs';
 import { ingredientLines, formatMoney } from '../constructor/ui/presentation.js';
 import { grinds } from '../catalog/catalog-store.js';
@@ -10,7 +10,7 @@ const controls = [...form.querySelectorAll('input, select, textarea')];
 const touched = new Set();
 let cart, submitting = false, confirmed = false, unsubscribe;
 bindMobileMenu({ menu: $('#mobile-menu'), anchor: $('[data-menu-anchor]'), trigger: $('#menu-trigger'), desktopQuery: '(min-width:1280px)', desktopFocus: $('header a') });
-bindPhoneMask($('#phone'));
+
 function validate(showAll = false) {
     let valid = true;
     for (const field of controls) {
@@ -18,9 +18,21 @@ function validate(showAll = false) {
         if (message) valid = false;
         const visible = !field.matches(':disabled') && (showAll || touched.has(field));
         field.setAttribute('aria-invalid', String(visible && !!message));
-        $('#' + field.id + '-error').textContent = visible ? message : '';
+        const error = $('#' + field.id + '-error');
+        const errorText = visible ? message : '';
+        if (error.textContent !== errorText) error.textContent = errorText;
+        error.hidden = !visible || !message;
+        const state = !visible || (field.id === 'comment' && !field.value.trim()) ? 'idle' : message ? 'error' : 'success';
+        field.dataset.state = state;
+        if (field.id === 'phone') $('#checkout-phone-control').dataset.state = state;
     }
+    const wasDisabled = $('#checkout-submit').disabled;
     $('#checkout-submit').disabled = !valid || submitting || confirmed || !cart?.getItems().length;
+    if (touched.size && wasDisabled !== $('#checkout-submit').disabled) {
+        $('#checkout-form-status').textContent = $('#checkout-submit').disabled
+            ? 'Перевірте обов’язкові поля. Кнопка підтвердження поки недоступна.'
+            : 'Усі обов’язкові поля заповнені коректно. Кнопка підтвердження активна.';
+    }
     $('#checkout-submit-help').hidden = valid || confirmed;
     return valid;
 }
@@ -82,9 +94,17 @@ function renderCart() {
     renderItems($('#checkout-items'), cart.getItems(), true); totals();validate();
 }
 controls.forEach(field => {
-    field.addEventListener('input',()=>{ touched.add(field); $('#comment-count').textContent=`${$('#comment').value.length} / 300`; validate(); });
-    field.addEventListener('blur',()=>{ touched.add(field); validate(); });
-    field.addEventListener('change',()=>{ touched.add(field); validate(); });
+    const update = () => {
+        touched.add(field);
+        if ($('#comment').value.length > 500) $('#comment').value = $('#comment').value.slice(0, 500);
+        $('#comment-count').textContent = `${$('#comment').value.length} / 500`;
+        validate();
+    };
+    const kind = ['first-name', 'last-name'].includes(field.id) ? 'name' : field.id === 'email' ? 'email' : field.id === 'phone' ? 'phone' : null;
+    if (kind) bindContactInput(field, kind, update);
+    else field.addEventListener('input', update);
+    field.addEventListener('blur', update);
+    field.addEventListener('change', update);
 });
 $('#checkout-items').addEventListener('click',async event=>{
     const button=event.target.closest('[data-action]');if(!button || submitting)return;
@@ -98,7 +118,7 @@ form.addEventListener('submit',async event=>{
     if(!validate(true)){controls.find(field=>!field.matches(':disabled')&&!field.validity.valid)?.focus();return;}
     cart.refresh();const snapshot=cart.getCheckoutData();if(!snapshot.items.length){renderCart();return;}
     // Order and contact details exist only in memory; nothing is persisted except the cleared cart.
-    const order={contact:{firstName:$('#first-name').value.trim(),lastName:$('#last-name').value.trim(),phone:$('#phone').value.replace(/[ ()-]/g,''),email:$('#email').value.trim()},comment:$('#comment').value.trim(),number:'RC-'+crypto.randomUUID(),date:new Date().toISOString(),items:structuredClone(snapshot.items),pickup:'Самовивіз із магазину',total:snapshot.subtotal};
+    const order={contact:{firstName:$('#first-name').value.trim(),lastName:$('#last-name').value.trim(),phone:'+380'+$('#phone').value,email:$('#email').value.trim()},comment:$('#comment').value.trim(),number:'RC-'+crypto.randomUUID(),date:new Date().toISOString(),items:structuredClone(snapshot.items),pickup:'Самовивіз із магазину',total:snapshot.subtotal};
     submitting=true;$('#checkout-submit').disabled=true;$('#checkout-fields').disabled=true;
     try {
         await cart.clear(snapshot.items);

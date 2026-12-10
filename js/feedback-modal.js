@@ -186,27 +186,11 @@ document.addEventListener("DOMContentLoaded", () => {
         window.requestAnimationFrame(() => nameField?.focus());
     };
 
-    const updateTextInput = (field, normalizer) => {
-        const caret = field.selectionStart ?? field.value.length;
-        const normalized = normalizer(field.value);
-
-        if (field.value !== normalized) {
-            const normalizedBeforeCaret = normalizer(field.value.slice(0, caret));
-            field.value = normalized;
-            field.setSelectionRange(normalizedBeforeCaret.length, normalizedBeforeCaret.length);
-        }
-    };
-
-    const applyPhoneDigits = (digits, caret = digits.length) => {
-        if (!(phoneDigitsField instanceof HTMLInputElement)) return;
-        const nextDigits = digits.replace(/\D/g, "").slice(0, 9);
-        phoneDigitsField.value = nextDigits;
-        phoneDigitsField.setSelectionRange(Math.min(caret, nextDigits.length), Math.min(caret, nextDigits.length));
-        syncFullPhoneValue();
-    };
-
     document.querySelectorAll("[data-open-feedback]").forEach((button) => {
-        button.addEventListener("click", () => openFeedbackDialog(button));
+        button.addEventListener("click", (event) => {
+            event.preventDefault();
+            openFeedbackDialog(button);
+        });
     });
 
     dialog.querySelector('a[href="#feedback-privacy"]')?.addEventListener('click', () => {
@@ -264,63 +248,12 @@ document.addEventListener("DOMContentLoaded", () => {
         opener = null;
     });
 
-    if (nameField instanceof HTMLInputElement) {
-        nameField.addEventListener("input", () => {
-            updateTextInput(nameField, validation.normalizeNameInput);
-            nameField.dataset.touched = "true";
-            validateField(nameField);
-            updateSubmitButtonState();
-        });
-    }
-
-    if (emailField instanceof HTMLInputElement) {
-        emailField.addEventListener("input", () => {
-            updateTextInput(emailField, (value) => value.replace(/\s/gu, "").slice(0, 254));
-            emailField.dataset.touched = "true";
-            validateField(emailField);
-            updateSubmitButtonState();
-        });
-    }
-
-    if (phoneDigitsField instanceof HTMLInputElement) {
-        phoneDigitsField.addEventListener("input", () => {
-            const rawValue = phoneDigitsField.value;
-            const caret = phoneDigitsField.selectionStart ?? rawValue.length;
-            const fullPhone = rawValue.match(/^\+380(\d{0,9})$/);
-            const digitsBeforeCaret = fullPhone
-                ? Math.max(0, caret - 4)
-                : rawValue.slice(0, caret).replace(/\D/g, "").slice(0, 9).length;
-
-            applyPhoneDigits(fullPhone ? fullPhone[1] : rawValue, digitsBeforeCaret);
-            phoneDigitsField.dataset.touched = "true";
-            validateField(phoneDigitsField);
-            updateSubmitButtonState();
-        });
-
-        phoneDigitsField.addEventListener("paste", (event) => {
-            const pasted = event.clipboardData?.getData("text") || "";
-            const normalized = validation.normalizePhonePaste(pasted);
-
-            event.preventDefault();
-            if (!normalized) {
-                phoneDigitsField.dataset.touched = "true";
-                validateField(phoneDigitsField);
-                updateSubmitButtonState();
-                return;
-            }
-
-            const isFullPhone = /^\+380\d{9}$/.test(pasted.trim()) || /^0\d{9}$/.test(pasted.trim());
-            if (isFullPhone) {
-                applyPhoneDigits(normalized);
-            } else {
-                const start = phoneDigitsField.selectionStart ?? phoneDigitsField.value.length;
-                const end = phoneDigitsField.selectionEnd ?? start;
-                const next = `${phoneDigitsField.value.slice(0, start)}${normalized}${phoneDigitsField.value.slice(end)}`;
-                applyPhoneDigits(next, start + normalized.length);
-            }
-
-            phoneDigitsField.dataset.touched = "true";
-            validateField(phoneDigitsField);
+    for (const [field, kind] of [[nameField, 'name'], [emailField, 'email'], [phoneDigitsField, 'phone']]) {
+        if (!(field instanceof HTMLInputElement)) continue;
+        validation.bindContactInput(field, kind, () => {
+            if (kind === 'phone') syncFullPhoneValue();
+            field.dataset.touched = 'true';
+            validateField(field);
             updateSubmitButtonState();
         });
     }
